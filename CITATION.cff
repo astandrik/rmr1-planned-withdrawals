@@ -18,3 +18,13 @@ keywords:
   - reconfiguration
   - Lean
 doi: "10.5281/zenodo.25727137"
+references:
+  - type: article
+    title: "How many late-life days can planned withdrawals hide?"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    doi: "10.83249/e6mj-0954"
+    url: "https://www.alphaxiv.org/abs/2612.rmr1-planned-withdrawals"

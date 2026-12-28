@@ -1,8 +1,8 @@
 # Joint bounds for lifespan and survival in the RMR1 mouse study
 
-Research software for Anton Standrik, *How many late-life days can planned withdrawals hide?* (2026).
+Research software for Anton Standrik, [How many late-life days can planned withdrawals hide?](https://www.alphaxiv.org/abs/2612.rmr1-planned-withdrawals) (2026).
 
-[Reproduce the results](REPRODUCE.md) · [Verification scope](VERIFICATION.md) · [Source records](SOURCES.md) · [Table guide](TABLES.md)
+[Reproduce the results](REPRODUCE.md) · [Verification scope](VERIFICATION.md) · [Source records](SOURCES.md) · [Table guide](TABLES.md) · [Preprint DOI](https://doi.org/10.83249/e6mj-0954) · [Software DOI](https://doi.org/10.5281/zenodo.25727137)
 
 Planned withdrawals can remove animals from the denominator of an entire survival plot. Given a registry with uncertain exit labels, which original-cohort mean days lived and survivor counts can occur together? This package constructs feasible histories and bounds for a specified cohort, calendar and reading of the graph. The comparison does not estimate a causal effect of rapamycin or establish a human longevity benefit.
 
@@ -28,3 +28,5 @@ This regenerates 22 tables from the derived ledger and curve coordinates, checks
 Anton Standrik directed the research, checked the proofs, results, code and figures and accepts responsibility. OpenAI GPT-6 in Codex and two GPT-6.3 Astra sessions in OpenResearch contributed substantially to the mathematics, computation, formalization, source analysis, figures, writing and review. See [full AI disclosure and attribution](NOTICE.md).
 
 [MIT](LICENSE) covers the original software. The paper and third-party materials have separate terms. The data originate in the [LEV Foundation RMR1 study](SOURCES.md).
+
+Cite the [paper](https://doi.org/10.83249/e6mj-0954) for the results and [software version 1.0.0](https://doi.org/10.5281/zenodo.25727137) for the computations. The [release archive](https://github.com/astandrik/rmr1-planned-withdrawals/releases/tag/v1.0.0) corresponds to tag v1.0.0. The [PDF checksum](paper.sha256) identifies the reviewed public text.
