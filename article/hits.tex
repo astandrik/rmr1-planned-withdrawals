@@ -1,0 +1,60 @@
+\subpage{One extra arrow for exact-count readings}\label{sec:hits}
+A narrow vertical band may contain just one grid point while its date remains uncertain. Suppose the only restrictions through $H$ at fixed $k$ are the daily capacities, unary bands and a finite list of exact-count hits. Each hit requires $X_t=\ell$ for some $t\in[u,v]$. The windows may overlap or repeat and use separate witnesses. For a window straddling $H$, a level $\ell\le k$ must be hit by $H$ if it is hit at all. Truncate such a window there. Project remaining suffix tests as in Section~\ref{sec:boxes}.
+
+\topic{Construction}
+If there are no guarded events, add nothing. Otherwise let $g$ be the \emph{smallest rank of any guarded event} in the ordinary event set. Put $w=\tau_g(P)$, the initial date of this rank. Add an arrow only when
+\[
+   u<w\le v\text{ for some required hit of }g,\qquad
+   w<H,\qquad C_w\ge g+2 .
+\]
+Let $F$ be the event turning on $X_w\ge g+2$. Let $E$ be the last guarded move of rank $g$ with source strictly before $w$, that is, the one with the earliest such source date. If there is no such $E$, add nothing. Otherwise impose
+\begin{equation}\label{eq:arc}
+                          E\longrightarrow F .
+\end{equation}
+
+\begin{hitresult}[One additional precedence]\label{th:hits}
+With fixed dates through $H$, unit weights, $b>0$, $k=\min K$, the exact-count restrictions above and \compcond{}, the successful words are exactly the slack words respecting \eqref{eq:arc} when present. The number of extra arrows needed on the same events, beyond ordinary precedence and slack, is at most one in total. The worst-case number is zero for $k\le2$ and one for \emph{every} $k\ge3$, even under \eqref{eq:grade}. Any two successful words are connected by at most $\binom M2$ adjacent swaps. Full selection still requires \eqref{eq:grade}.
+\end{hitresult}
+
+\begin{proof}
+If there is no slack word, both languages are empty. If there is no guard, every word succeeds. Otherwise consider any slack word.
+
+\emph{Why only the lowest guarded rank matters.}
+For $1\le\ell\le k$, call $w_\ell=\tau_\ell(P)$ a pivot if $w_\ell<H$ and some required hit of $\ell$ has $u<w_\ell\le v$. Then $P_{w_\ell-1}<\ell=P_{w_\ell}$. Until rank $\ell$ leaves $w_\ell$, the count there must stay $\ell$. A higher count with predecessor below $\ell$ would skip the required level. Thus the first departure, if it occurs, has to be a unit move. A long departure would fail slack at its own source.
+
+Suppose $\ell>g$. Any rank-$g$ guard has source at or before $w_\ell$, since rank dates only move earlier. Slack requires the count at $w_\ell$ to exceed $\ell$ before that guard, so the first departure of rank $\ell$ must already have occurred. But a higher-rank unit cannot precede a lower guard. They are comparable by \compcond{} and ordinary predecessors never have larger rank. This contradiction rules out every such higher pivot in a slack word.
+
+For a pivot at $g$, once rank $g$ has left $w=w_g$, the count at $w-1$ stays exactly $g$ while a rank-$g$ guard remains pending. Indeed, the first departure was a unit move. Both $w-1$ and $w$ are occupied. Every move increasing column $w-1$ goes from $w$ to $w-1$, since an exact-hit ceiling permits strict progress at occupied days below $k$ and a cover cannot skip such a day (Lemma~\ref{lem:rank} and its discussion). A further rise would be a higher-rank unit before that guard.
+
+\emph{A failed shift forces an inverted arrow.}
+Consider a guard $(h,\alpha,\beta)$ at $X$. Slack preserves all capacities and unary bands in $X^-$. If a hit fails, only an interior jump can be responsible, by the shift argument in Theorem~\ref{th:priority}. For some required $(u,v,\ell)$ and day $\beta<i<H$ with $u<i\le v$,
+\[
+ X^-_{i-1}<\ell<X^-_i,\qquad
+ X_{i-1}=\ell,\qquad X_i\ge\ell+2 .
+\]
+The equality follows because $X$ itself cannot jump across $\ell$ there. Thus $g\le h\le\ell$, $P_{i-1}<\ell$ by slack and $i\le w_\ell\le v$. Also $w_\ell<H$ since $P_{w_\ell}=\ell$ and $k\ge\ell+2$. The pivot argument gives $g=h=\ell$. Rank $g$ has left $w$ since $X_{i-1}=g$. We have $X_{w-1}=g$, forcing $i=w$. The trigger $F$ has occurred while the current guard and hence the last eligible guard have yet to execute.
+
+\emph{An inverted arrow forces a failed shift.}
+If $F$ occurs before $E$, just before $E$ rank $g$ is strictly before $w$. Then $X_{w-1}=g$ and $X_w\ge g+2$. The shift subtracts one at both days. It skips the required level, so this word fails.
+
+Both endpoints are independent of the word. Each rank visits its fixed list in reverse date order, which fixes the last guard. The trigger is the unique rank-$(g+2)$ move crossing $w$ towards earlier dates. No arrow is possible for $k\le2$. Any two successful words are linear extensions of one graph. Bring each next desired event forward across incomparable events, paying one swap per pair that disagrees.
+
+\emph{Sharpness for every $k\ge3$.}
+Take $a=0$, $m=k$, $H=6$, exits $1,3,4,4$ and $k-1$ exits at 6. Require count 1 on $[3,4]$. At most one of 1 and 3 can be retained, so all ranks beyond 3 stay at 6. Suppress these common trailing dates. The extremes are $(4,6,6)$ and $(1,4,4)$. The first move must take rank 1 from 4 to 3, since moving rank 2 to 4 would skip 1. All later moves have length two, giving \eqref{eq:grade}. The guard moving rank 1 from 3 to 1 needs rank 2 at 4 for slack. Both $1213$ and $1231$ pass slack. The first guard test gives $(4,6,6)$. The second word gives $(4,4,6)$, which misses the hit. Thus zero additional arrows cannot characterize the successes. Ordering the guard before the rank-3 move gives exactly $1213$.
+\end{proof}
+
+\topic{A valid prefix need not have a successful continuation}
+For an ordinary prefix, retain $P$ and require slack at every executed guard. Recompute the construction with the executed events only, taking the least guarded rank, the last eligible guard and the trigger on this prefix. Use its final row in place of $C$. The same proof checks exactly the shifts already executed. It never needs later events. For extendibility use the \emph{full} graph. After excluding impossible tests and cycles, the given order must include all prerequisites of each executed event before it. Topological sorting can then finish the order.
+
+Take dates $1,3,5,6,6,8,8$, $H=8$, $m=k=3$, and require count 1 on $[5,6]$. The extremes are $(6,8,8)$ and $(1,6,6)$. Rank 1 visits $6,5,3,1$ and each other rank visits $8,6$. Of six ordinary words, the slack words are $12113,12131,12311$. The first alone succeeds. The full arrow places the move $3\to1$ of rank 1 before $8\to6$ of rank 3.
+
+At prefix $123$ the row is $(5,6,6)$. All executed moves pass, yet the next rank-1 move requires $(6,6,8)$, satisfying all capacities and both endpoint bands but jumping from 0 to 2. The prefixes $1213$ and $1231$ reach the same row with the same set of events. Only $1213$ has valid shifts. Here the last \emph{executed} guard is $5\to3$. Restricting the full arrow to pairs with both endpoints present would lose this distinction. Neither prefix can finish successfully. In the general algorithm the hit ceilings must apply to every row tested, including shifts.
+
+\topic{Two boundaries of the result}
+With exits $1,3,4,5,5,7,7$, $H=7$, $m=k=3$, require 1 on $[3,5]$. After $112$ at $(3,5,7)$ all permutations of $123$ pass slack. Only $312$ fails the shift tests. After rank 3 moves, rank 1 would need $(5,5,7)$. The unit move of rank 2 from 5 to 4 could repair this before rank 1 moves. It is incomparable with that guard, violating \compcond{}.
+
+Now use $1,3,3,5,5,5,7,7,7$, $H=7$, $m=k=4$, and require count 1 \emph{or} 2 on $[3,5]$. Every move has length two, so \eqref{eq:grade} holds. After $213$ the row is $(3,5,5,7)$. All six permutations of $124$ pass slack. The successful suffixes are
+\[
+                         124,\quad142,\quad214,\quad241,\quad421 .
+\]
+Only $412$ fails. After 4 the guard of rank 1 needs $(5,5,5,7)$, which skips both levels. Moving rank 2 before rank 1 repairs this obstruction. In either example each pair occurs in both orders among the five successes. No precedence graph on these same events describes exactly the successes. The second example is a positive instance where Theorem~\ref{th:priority} finds a successful word even though the relaxed graph admits failures.

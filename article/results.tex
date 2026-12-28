@@ -1,0 +1,131 @@
+\page{Four control readings suffice}\label{sec:floor}
+The lower female contrast can be certified without fitting the treatment curve. We now weaken the control information as well. Write $0\le r_0<n$ for an integer upper limit on the number of withdrawals and $m_0=n-r_0$. Suppose that for each $j$ a displayed value by age $b_j$ is at most $u_j\in[0,1]$ and is bounded below by $1-R_{b_j}/m_0$. Only these one-sided implications are needed.
+
+For example, a fixed subset excluding $r\le r_0$ records has $Y_t=1-R_t/(n-r)\ge1-R_t/m_0$. Monotonicity of the count gives the floor at a later deadline. Define $p_j=D_{b_j}$, $q_j=\lceil m_0(1-u_j)\rceil$, and $O_t=D_t-R_t$.
+
+\begin{theorem}[Greatest admissible omission counts]\label{th:floor}
+Suppose all original dates through the end of the registry are known. Allow only the upper budget and the one-sided implications above. Reject if $q_j>p_j$ for some $j$. Otherwise for every $t$,
+\begin{equation}\label{eq:quota}
+ O_t\le G(D_t),\qquad
+ G(x)=\min\left\{x,\ r_0,\ \min_j\{p_j-q_j+\plus{x-p_j}\}\right\}.
+\end{equation}
+The right side is attained simultaneously. Consequently the maximum original total equals the registry total plus $\sum_{t=a}^{H-1}G(D_t)$.
+\end{theorem}
+\begin{proof}
+At deadline $b_j$ at least $q_j$ exits must be retained. Up to this deadline omissions cannot exceed $p_j-q_j$. Later they can grow by at most the additional registry exits. This proves the bound.
+
+Every term defining $G$ is nondecreasing with increments zero or one. Their minimum has these properties and starts at zero. Take a withdrawal wherever $G$ increases in the ordered registry. This respects the quotas, and $G(n)=r_0$ because $q_j\le m_0$. The fixed denominator $m_0$ supplies a display satisfying the readings at their deadlines. Postponing all omissions through the horizon maximizes every earlier survivor count.
+\end{proof}
+For sharpness the one-sided model permits a reading at the deadline. A narrower window may disallow it. Below we give witnesses for the much narrower primary model separately. There is no requirement that every display satisfying the floor can attain the bound.
+
+\subpage{An auditable numerical certificate}\label{sec:four}
+We selected the following four constraints after examining which control fragments limit the maximum. Each percentage is a deliberately weakened upper bound. It is not a reported point estimate rounded to the nearest percent. The retained and omitted counts in Table~\ref{tab:four} use $r_0=12$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Fragment & Latest & Highest & Deadline & Ceiling & Exits & Retain / omit\\
+         & age & (\%) & $b_j$ & $100u_j$ & $p_j$ & $q_j$ / max.\\
+\midrule
+FK05 & 681 & 82.25 & 687 & 84 & 7 & 7 / 0\\
+FK12 & 811 & 50.71 & 813 & 52 & 23 & 19 / 4\\
+FK14 & 864 & 26.95 & 867 & 28 & 36 & 28 / 8\\
+FK16 & 927 & 11.12 & 931 & 13 & 44 & 34 / 10\\
+\bottomrule
+\end{tabular}
+\par
+\tab{\textbf{From fragments to quotas.} Age and height in the first numeric pair already allow five pixels and the latest one-day shift. Heights displayed here are rounded upward. The exact bounds are $644/783$, $397/783$, $211/783$ and $1/9$.}{tab:four}
+\end{table}
+
+The earliest allowed withdrawal ranks are 8--11, 24--27, 37--38 and 45--46. These ranks describe the maximizing mask, not the collection schedule \eqref{eq:ranks}. Its dates are
+\[
+ (688,688,689,700),\ (814,815,815,822),\ (868,876),\ (932,932).
+\]
+The four contributions are $1235+734+256+136=2361$ extra days. The maximum is $10\,740+2361=13\,101$. In calendar L this proves
+\begin{equation}\label{eq:contrast}
+         \frac{15\,423-13\,101}{50}=46.44\quad\text{days}.
+\end{equation}
+The 45 treatment dates retained as fixed in L alone contribute 13,901. If all five other records can start at day 580, the same argument gives $(13\,901-13\,101)/50=16.00$ days. This second bound ignores the treatment plot. Keeping all primary readings raises it to 36.44 days.
+
+\topic{What if the ceilings are imprecise?}
+Relaxing each percentage by another half point gives quotas $6,19,28,33$ and an upper control total of 13,255. The two limits become 43.36 and 12.92 days. Quotas change in jumps. This is why the inequalities and exact fractions matter.
+
+\subpage{Which information is indispensable?}\label{sec:necessary}
+Removing one of the four inequalities at a time raises the maximum control total from 13,101 to 13,457, 13,567, 13,189 or 13,185 in table order. A stronger statement is possible within a precise class.
+
+\topic{Minimality relative to the attaining mask}
+Consider any collection of one-sided quotas of the form in Theorem~\ref{th:floor} that still admits the displayed extremal control mask. Denote its omitted and retained counts at registry rank $p$ by $O^*(p),R^*(p)$. Evaluate only at day ends. At each $p_j$ in Table~\ref{tab:four}, $O^*(p_j)$ is strictly below both $p_j$ and 12. The last occupied day up to $p_j$ includes a retention, and the next occupied day includes an omission.
+
+A quota at a strictly smaller day-end rank $p$ can force at most $R^*(p)<R^*(p_j)$ retained exits, and so cannot bind at $p_j$. At a larger rank $p$, it permits at least $O^*(p)>O^*(p_j)$ omissions. Thus without a constraint at $p_j$ itself, \eqref{eq:quota} strictly increases at this rank and cannot decrease elsewhere. Each such rank persists for a positive time before $H$. The total would increase. At least four distinct day-end ranks are therefore needed in this class. We make no minimality claim for arbitrary statements about the data.
+
+\topic{A check against the product-limit convention}
+With all $n$ at risk from inception, only withdrawals censored, and no other losses, the risk set at the $j$-th retained exit through day $t$ is at least $n-O_t-j+1$. Multiplying individual factors, including events in a tied batch, gives the classical ordering bound \cite{km}
+\[
+ \widehat S_{\rm KM}(t)\ge
+ \frac{n-D_t}{n-O_t}\ge 1-\frac{R_t}{n-r_0}.
+\]
+Thus our floor is necessary under this convention. The first ratio also dominates $(n-D_t)/n$. At the first two deadlines this gives 86\% and 54\%, already above 84\% and 52\%. An ordinary product-limit curve starting with these 50 records cannot fit those readings. The raw fraction that removes only withdrawals to date fails as well. Retrospective exclusion can agree, as the histories in Section~\ref{sec:witness} show.
+
+\subpage{How far can the budget move?}\label{sec:budget}
+We change $r_0$ in both the constraint on withdrawals and the denominator floor $m_0=50-r_0$. This is a separate robustness calculation using four one-sided control readings and no treatment readings. The four percentages are fixed before varying $r_0$.
+
+\pic{budget}{\textbf{Changing the budget changes the denominator floor.}
+The lower L contrast for 50 records per group first becomes nonpositive at 14 without readings and at 22 with the four ceilings. The vertical reference marks the planned number 12. The lines connect integer scenarios and carry no sampling interpretation.}{fig:budget}
+
+With no readings, the control can use the earliest $r_0$ exits. At 13 and 14, the largest control totals are 15,233 and 15,533, versus a treatment floor of 15,423. With four readings the corresponding transition comes at 21 and 22. The maxima are then 15,344 and 15,454, giving $+1.58$ and $-0.62$ days per mouse. The maxima are nondecreasing over feasible budgets as the constraints weaken. Theorem~\ref{th:floor} supplies attaining histories. Figure~\ref{fig:budget} shows the two sensitivity curves.
+
+If all five uncertain treatment records can finish as early as 580, the first nonpositive difference occurs at 9 without readings and 15 with the four ceilings. For the latter, budgets 14 and 15 give $+4.32$ and $-0.44$ days. The corresponding control maxima are 13,685 and 13,923.
+
+For the four fixed ceilings, fewer than seven withdrawals as a budget are infeasible. For example, $0.16(50-r_0)>7$ when $r_0\le6$, yet there are only seven registry exits by the first deadline. The figure begins at eight. The reversal thresholds describe a deliberately enlarged model. They are not estimates of how many animals were actually collected.
+
+\page{Checking the extrema by hand}\label{sec:witness}
+The following witnesses use the primary A reading, with no timing constraint except the October cutoff. All dates are ages in days. Equal dates represent distinct records.
+
+\topic{Control}
+The twelve dates in Section~\ref{sec:four} attain both endpoints. Keeping each completion at its recorded date gives 10,740. Sending all twelve past $H$ gives 13,101. Every intermediate integer occurs by varying completion times. All 14 A fragments pass for this one mask.
+
+\topic{Rapamycin arm}
+Put the three blank exits at ages $1005,1180,1189$ and take the same eleven omissions in each construction,
+\[
+         860,\ \underbrace{864,\ldots,864}_{5},\
+         867,\ 966,\ 971,\ 976,\ 1097.
+\]
+Add one omission as specified in Table~\ref{tab:witness}. The two disputed ages are in the order of their original values 826 and 897. The twelve omitted dates in each row are fixed across readings.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Dates & Disputed pair & Extra omission & Minimum & Maximum\\
+\midrule
+D & $(826,897)$ & 871 & 15,724 & 16,893\\
+L & $(580,842)$ & 580 & 15,423 & 16,883\\
+L & $(697,848)$ & 593 & 15,546 & 16,993\\
+\bottomrule
+\end{tabular}
+\par
+\tab{\textbf{Witnesses under one fixed interpretation of the curve.}
+The retained counts for the eleven successive treatment fragments are $2,3,5,5,14,23,23,28,28,30,36$. The two L ranges overlap.}{tab:witness}
+\end{table}
+
+At fixed dates and labels, the allowed extra days for each omitted record form an integer interval starting at zero. Their sum has no gaps. Hence the examples attain every integer in the claimed marginal ranges, conditional on their optimality. Independent choices in the two arms give every multiple of $1/50$ day in each primary contrast interval. Independence here is simply the absence of a cross-arm constraint.
+
+The primary intervention labels follow the registry. No row of Table~\ref{tab:witness} is a proposed reconstruction of the actual collection log.
+
+\subpage{An upper certificate for the rapamycin group}\label{sec:upper}
+The last A window is $1176$--$1179$ with retained count 36. Two retained exits must come later. All withdrawals precede this window. Every filled, trusted date in this arm is at most 1118. These facts limit the completions which can be postponed beyond 1,000.
+
+\topic{Calendar D}
+The first 14 registry exits are all required by the $845$--$848$ window. Nine of the next 17 must be retained by the $949$--$951$ window. Omitting the earliest eight saves at most $140+5(136)+133+129=1082$ days.
+
+At least one withdrawal must occur after day 1,000. Indeed, two of the three blanks must be later than the last reading. The count 28 by day 1,037 can use only three fixed post-horizon exits and at most one other blank. Hence $R_H\ge24$, leaving at most $35-24=11$ withdrawals by the horizon. Only three of $966,971,976,982$ can contribute further savings, at most $34+29+24=87$. This gives $15\,724+1082+87=16\,893$.
+
+\topic{Calendar L}
+Divide the required first 23 retained exits into successive blocks of sizes $2,1,2,9,9$, ending no later than days $697,716,754,848,951$. Use the chosen hits, including 5 on days 761--764, 14 on 845--848 and 23 on 949--951 (Appendix~\ref{sec:readF}). No fixed date lies in the interior of those windows or at their right endpoints. Only eight fixed exits are available for the block from 5 to 14, so at least one disputed record must be retained in that block.
+
+For a reference upper bound, retain all 13 fixed dates through 848, a disputed record at 848, and the nine latest fixed dates of the next block
+\[
+         871,879,883,897,897,897,906,912,937 .
+\]
+Giving everyone else the full area yields 16,907. With only one disputed retention by the selected hit of 23 on days 949--951 this already bounds the total. With two, the other disputed record can improve only one block. Its maximum savings there are $697-593$, $716-706$, $754-722$, $848-793$ or $951-871$ days, at most 104.
+
+With both disputed records retained by the chosen hit on days 949--951, 31 registry exits have occurred by that hit. This need not be the first day the count reached 23. Eight omissions are used. There are 35 registry exits by 1,000. The hit of 36 on days 1176--1179 reserves at least two blanks for later. Thus the hit of 28 on days 1034--1037 can use at most four exits after 1,000. At least 24 exits must be retained through 1,000. One of the four fixed exits 966--982 must therefore be retained in addition to the 23, costing at least 18 days. The upper bound is therefore $16\,907+104-18=16\,993$, as attained in Table~\ref{tab:witness}.

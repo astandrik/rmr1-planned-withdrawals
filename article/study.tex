@@ -1,0 +1,105 @@
+\page{What the RMR1 records contain}\label{sec:sample}
+The LEV Foundation describes 1,000 C57BL/6J mice in ten treatment groups per sex \cite{discussion,lewis}. The kickoff report assigns the oldest 200 to the control and rapamycin-only arms, initially 50 of each sex per arm, with both mock and naive procedures described \cite{kickoff}. We follow the registry's arm codes. They do not verify which procedures any animal actually received.
+
+\topic{Cohort rule}
+We read \code{MouseData} from the database under \code{data/} in the public repository \cite{repo}. At the pinned revision there are 1,000 distinct tags and 874 filled \code{DOD} values. The columns \code{DeathDetails}, \code{DeathNotes} and \code{Necropsy} are empty throughout. We treat \code{DOD} as a possible exit, without inferring why it occurred. The archived database cannot certify the final cause of each exit. The organizers subsequently reported difficulties collecting and collating measurements \cite{update}.
+
+Keep cohort 1, groups 1 and 2, born 27 July 2021. Age is the integer calendar difference from birth. Our window starts at 580 days on 27 February 2023, one day after the announced start. Day 1,000 is 22 April 2024. Take 6 October 2024 (age 1,167) as the last permitted withdrawal in the primary analysis \cite{oct} and 12 February 2025 (age 1,296) as the common last date for unresolved cohort-1 exits \cite{last}. Table~\ref{tab:registry} counts all starting records.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Sex and group & $n$ & Blank & Conflict & $X>1000$ & Total & Mean\\
+\midrule
+Female control &50&0&0&2&10,740&214.80\\
+Female rapamycin &50&3&2&15&15,724&314.48\\
+Male control &50&2&1&13&14,794&295.88\\
+Male rapamycin &50&3&1&14&16,279&325.58\\
+\bottomrule
+\end{tabular}
+\par
+\tab{\textbf{Registry accounting in calendar D.} Totals and means are days from 580 to 1,000 at the earliest admitted exits, before any postponement. All eight missing dates have a qualifying measurement past day 1,000. Conflict means such a measurement after a filled exit date.}{tab:registry}
+\end{table}
+
+Two more males with the group-2 code belong to cohort 2 and were born 14 days later. We analyze the resulting 52-record set separately. It shares the original 50 and cannot provide independent replication.
+
+\subpage{Date rules and digitization}\label{sec:read}
+\topic{Two calendars}
+A qualifying grip record has three positive observations on a single date, one at each of indices 1, 2 and 3. We use its date only. A blank exit ranges over an inclusive interval ending on day 1,296. It starts on the later of day 580 and the last qualifying measurement. All three female blanks have their last qualifying observation on day 1,005. The five male blanks have theirs on day 1,047.
+
+Calendar D trusts filled dates. Calendar L replaces a filled date followed by a qualifying measurement by an interval starting at the last qualifying date strictly before it, or day 580 if later or no such date exists. The same terminal date applies. The two female group-2 ages change from 826 and 897 to intervals starting at 580 and 842. The male changes are 778 and 746 to intervals starting at 580. A date in L may precede an apparently valid later test. For the maximizing L example below, the exits are 697 and 848 even though the disputed later tests are at 842 and 900. Neither calendar reconciles every timestamp. L relaxes the exit date without assuming that the conflicting test was correctly assigned.
+
+\topic{Two readings of the same source}
+We use the two reduced panels in the organizers' discussion \cite{discussion}, taking the blue \emph{None} curve for group 1 and the dashed orange \emph{Rapamycin} for group 2. A first digitization supplies 62 primary horizontal fragments (A) and 39 additional, shorter fragments (B). Female A contributes 14 control and 11 rapamycin fragments. The other 37 are male. A second, sparser reading supplies 19 anchors and bands. For A and B the inclusive stroke columns $x_1,x_2$ give $x=\lfloor(x_1+x_2)/2\rfloor$. Appendix~\ref{sec:inputs} gives the stored vertical centers and separate sparse windows. Both readings share the same underlying pixels. Dashes at the same height may belong to one plateau.
+
+For the $1,525$ by $996$ female panel, horizontal and vertical center coordinates map to
+\[
+ T(x)=580+(x-117.5)\,600/1243,\qquad
+ Y(y)=(881.5-y)/783 .
+\]
+For the $1,526$ by $997$ male panel use $700/1305$ in place of $600/1243$ and $(889.5-y)/812$. For A and B use $x\pm2$, $y\pm3$ pixels. Round time outwards to integer ages and keep rational heights. We also use five pixels each way and one-day translations. The separate sparse input retains its own windows. Horizontal anchors require hits. For an age band require bracketing and $\lceil mp\rceil\le\lfloor mq\rfloor$. For a crossing require bracketing only. Appendix~\ref{sec:inputs} gives the date multisets, exact windows and pre-denominator fractions.
+
+All 101 center colors passed an independent three-column check on the pinned images. The median run center differed by at most 0.5 pixel. This checks the coordinates conditional on selected fragments. It does not identify a roster, lock the calibration or test omissions of hard-to-see segments.
+
+\subpage{What the two female panels imply}\label{sec:main}
+The primary analysis requires every A fragment to be hit by a single mask in each arm. The groups may use different masks. We test all denominators from 38 through 50. Only 38 works in either female arm under both date rules. We then optimize \eqref{eq:target} over the original 50. Table~\ref{tab:main} compares assumptions.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dates & Readings and rule & Control $W$ & Rapamycin $W$ & Mean difference\\
+\midrule
+D & None, free & $10\,740$--$14\,933$ & $15\,724$--$18\,593$ & $15.82$--$157.06$\\
+D & A, free & $10\,740$--$13\,101$ & $15\,724$--$16\,893$ & $52.46$--$123.06$\\
+D & A, delayed & $10\,740$--$13\,066$ & $15\,724$--$16\,734$ & $53.16$--$119.88$\\
+\midrule
+L & None, free & $10\,740$--$14\,933$ & $15\,423$--$18\,860$ & $9.80$--$162.40$\\
+L & A, free & $10\,740$--$13\,101$ & $15\,423$--$16\,993$ & $46.44$--$125.06$\\
+L & A, delayed & $10\,740$--$13\,066$ & $15\,605$--$16\,810$ & $50.78$--$121.40$\\
+\bottomrule
+\end{tabular}
+\par
+\tab{\textbf{Original-cohort extrema.} Each row is a separate assumption set. Total columns are in animal-days. The last column subtracts the control from the rapamycin-group mean in days per animal. Rows marked \emph{None} use only registry information and the stated withdrawal budget. Free means no minimum withdrawal rank. Delayed requires all 12 lower ranks.}{tab:main}
+\end{table}
+
+Before postponing any exits, calendar D gives a difference, using all three female blanks past the horizon, of $(15\,724-10\,740)/50=99.68$ days. If the two disputed female dates are allowed to move, the smallest treated total falls by 301 days, the sum of reductions of 246 and 55. Without curve constraints, giving each of the 12 earliest control exits every remaining day adds 4,193. The remaining lower contrast is $490/50=9.80$ days. Section~\ref{sec:floor} shows why a weaker reading than A already prevents most of that allocation.
+
+\topic{The endpoints answer different questions}
+In D with A, the feasible original survivor counts range from 2 to 14 in controls and 15 to 26 under rapamycin. The corresponding L ranges are 2--14 and 15--27. Thus in L the survival difference can range from 2 to 50 percentage points. The lower area contrast and lower survival contrast are separate optimizations. Fixing either endpoint can rule out parts of the other interval, as illustrated next.
+
+Under the strict previous-day interpretation the delayed bounds in this table are unchanged. The unconstrained extremes need not respect the planned timing. The largest D survivor count under rapamycin uses 11 withdrawals by day 1,000. Yet 15 of the original records have later exits, so a final batch of two waiting for eight remaining would still have to occur. The maximizing control mask starts at rank 8, before the assumed trigger at rank 11. The 46.44 bound is attained without those timing minima.
+
+\subpage{The joint set can have missing integer totals}\label{sec:empirical}
+For D, the blank dates are after $H$. The fixed-prefix theorems therefore apply, conditional on a feasible suffix. Figure~\ref{fig:support} shows how much shorter the area range becomes when a large number of original records must cross the landmark.
+
+\pic{support}{\textbf{The exceptional slice is visible in both groups.}
+Primary female reading A and calendar D, without minimum ranks. For non-top rows the colored lines span all attainable means in steps of $1/50$ day. The top dark spans include unattainable values. Dark marks in its enlargement are missing integer totals. The horizontal scales differ. Controls lack 14 totals and the profiles first connect at distance 14. The rapamycin group lacks 21 totals and first connects at 25.}{fig:support}
+
+At 14 control survivors the total ranges from 12,982 to 13,101, with only 106 of the 120 integers feasible. For example 13,100 is missing, even though it is possible at 13 survivors. There are 576 distinct daily profiles at the top, in 256 components for a one-day move. All components first connect at distance 14. At 26 rapamycin survivors the range is 16,569--16,893. There are 304 values and 4,372 profiles. Every profile is isolated at distance one. The connection threshold is 25. The largest scalar spacings are only 4 and 6 days respectively.
+
+The supplement constructs 2,362 control and 1,170 treated pre-horizon profiles, one per total below maximal survival in D. Holding the profile and mask fixed for each total reproduces all 19,484 control and 9,773 treated pairs in these slices. The construction checks the same histories against the original A boxes.
+
+In L the rapamycin top changes to 27 survivors. Every total from 16,539 through 16,907 then occurs. This is a separate graph calculation.
+
+\topic{A joint constraint on the contrast}
+In L with A and no minimum rank, subtract the control support from the treatment support for each pair of survivor counts. The two lower contrasts can occur together. A difference of two percentage points requires 15 versus 14 survivors, so the range in days is $46.44$ to $(16\,993-12\,982)/50=80.22$. At 50 percentage points the counts must be 27 versus 2. The largest contrast is then $(16\,907-10\,740)/50=123.34$ days. The two upper marginal bounds cannot occur together. The full 125.06 days require a survival difference between 26 and 48 percentage points in steps of two.
+
+\subpage{How much of the top can be kept?}\label{sec:one}
+For calendar D there are 17 variable rank events in controls and 46 in the rapamycin group. Thus an ordered chain \emph{on the top alone} can represent at most 18 of 106 or 47 of 304 totals, respectively. Each maximum is attained by Lemma~\ref{lem:order}. In controls the moves of rank 8 from 689 to 688 and rank 20 from 822 to 815 are incomparable, with lengths one and seven. In the rapamycin group one such pair is rank 15 moving from 864 to 860 and rank 16 from 867 to 864. Requiring that the representatives agree with an ordering of all non-top totals is more restrictive.
+
+\topic{What the ordering results add here}
+At $m=38$ each of the 25 primary female bands contains one count. For the 14 control and 7 treated windows through day 1,000 there is no registered D exit in $(u,v]$. The hit then reduces to a unary equality. Both arms fail \eqref{eq:grade}. Only the treated arm satisfies \compcond{}. There are 14 and 46 guarded events respectively. Every one would require slack at day 999, whose count is fixed in each arm. Thus even if we drop the requirement to represent every top total, no full word of these events can succeed. This conclusion uses necessity of slack alone. The nonlinear priority rule and the compression of Theorem~\ref{th:hits} concern the more general problem. Neither enters the calculation of 46.44 days in L.
+
+\begin{proposition}[A fixed penultimate count]\label{prop:fixed}
+Assume $b>0$ and all paths in $\Rset$ have the same value $c$ at $H-1$. Give each day weight one. Let $C^\circ$ be the greatest path in the unit-distance component of $P$ at the top. The maximum number of top totals that can be represented jointly with an ordered selection over all non-top slices is
+\[
+                    1+\sum_{t=a}^{H-1}(C^\circ_t-P_t).
+\]
+This number is unchanged if the retained prefixes must be ordered.
+\end{proposition}
+\begin{proof}
+In the $e=1$ slice, $Z_{H-1}=c$ holds exactly when the one residual finish is at $H$. After clipping this means the pre-horizon profile is itself a top profile. A monotone selection starts at $P$ and cannot resume visiting top profiles after $Z_{H-1}$ increases. It therefore visits an initial unit chain there. The component containing $P$ is specified by the rank cuts of Theorem~\ref{th:partition}. It is closed under join, giving $C^\circ$. Its gap-free rank moves from $P$ reach the displayed count. Place the residual finish at $H$ throughout those moves. Continue the construction of Theorem~\ref{th:joint} from $C^\circ$ to $C$ and then through the remaining stages.
+\end{proof}
+
+\topic{Exactly one total in each group}
+The relevant retained counts at day 999 are fixed at 35 and 24. In both groups the integer immediately below the maximum top total is missing. Hence the component of $P$ contains only $P$. Just 13,101 and 16,893, one value in each group, can be carried into an ordered choice covering all the non-top totals. This is a restriction on a simultaneous representation. Any one of the other top profiles is individually feasible and can be used at its own total in every lower survival slice by completing more withdrawals on day 1,000.

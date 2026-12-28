@@ -1,0 +1,146 @@
+\page{Changing one retained exit at a time}\label{sec:rank}
+\noindent\textbf{Notation.} Of $n$ records the curve retains $m$ and omits $r=n-m$. The smallest and largest extendible count paths are $P$ and $Q$. At the smallest terminal count $k=P_H$ the greatest row is $C=Q\wedge k$. Of $b=D_H-k$ omitted exits by $H$, precisely $e$ finish by $H$, leaving $s=n-k-e$ survivors. Thus the top slice has $e=0$. We use $\bar R_t$ for a daily upper band and $U$ for the maximum total.
+
+Let $\Rset$ be the feasible prefixes ending at $k$. If $k=0$ the mask through $H$ is unique. For $1\le j\le k$ write
+\[
+   \tau_j(R)=\min\{t:R_t\ge j\},\qquad
+   \Tset_j=\{\tau_j(R):R\in\Rset\}.
+\]
+Each list contains distinct attainable dates for that rank. A rank step moves one retained exit to a neighboring date \emph{on its own list}, leaving all other ranked dates unchanged. The result must remain feasible.
+
+\begin{lemma}[Rank exchanges]\label{lem:rank}
+For $R,V\in\Rset$ with $R\le V$, there is a sequence of rank steps from $R$ to $V$ that only moves exits earlier. Each rank visits all its attainable dates between its two endpoints. Any two paths connect by way of their pointwise maximum.
+\end{lemma}
+\begin{proof}
+Choose the first rank $j$ where the dates differ. Write $\beta=\tau_j(R)$ and take any $\alpha\in\Tset_j$ between $\tau_j(V)$ and $\beta$, excluding $\beta$. The lower ranks agree. Moving this exit to $\alpha$ raises $R$ from $j-1$ to $j$ on $[\alpha,\beta)$ and keeps the result between $R$ and $V$. Thus every unary band holds.
+
+At the step into $\alpha$ the old predecessor equals $\min(V_{\alpha-1},j-1)$. If $V_{\alpha-1}<j$, feasibility of $V$ validates the step. Otherwise some realization of $\tau_j=\alpha$ steps from a value at most $j-1$ to at least $j$. Monotonicity of $B_\alpha$ validates the proposed step. The intervening steps are flat. At $\beta$ the upper constraint can only relax and the new predecessor is at most $R_\beta$.
+
+Use the date immediately preceding $\beta$ on the list and repeat. The sum of retained dates decreases strictly, so the construction terminates. For incomparable paths apply the argument from each to their join.
+\end{proof}
+
+\topic{Why a date can be skipped}
+At occupied dates with $B_t(x)>x$ for $x<k$, an available move never needs to skip an occupied date. In the proof, moving to a later occupied date before $\beta$ has predecessor $j-1$, so this step also works. With exits $1,2,3$, $m=k=1$, $H=3$, and $B_2(x)=x$, only dates 1 and 3 work. At $s=2$ the possible totals are 7 and 9 although the calendar spacing is one.
+
+\subpage{One available finish connects every trajectory}\label{sec:connect}
+Let $\Zset_e$ contain the daily completed exit counts, restricted to $a,\ldots,H-1$, with $Z_H=k+e$. An edge connects two vectors if they differ by one in just one daily coordinate. The vertices are profiles. Several histories may give the same vertex. Each history uses one mask throughout.
+
+\begin{theorem}[All nonmaximal survivor counts]\label{th:connect}
+For $1\le e\le b$ the graph of $\Zset_e$ is connected. In particular, every intermediate integer value of $W$ occurs for each $s<\stopv$ in the feasible range. The same holds for the total over any specified subset of days.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:completion} it suffices to use $\Rset$. Within one mask, postpone each of the $e$ completed omissions to $H$ one day at a time. This connects all profiles for the mask to its retained exit counts, since one day's change alters just one coordinate.
+
+Consider adjacent masks in Lemma~\ref{lem:rank}. Take the maximum of their retained \emph{increments} at each date. This requires $k+1$ completions. The sum through each date is at most $D_t$, because each daily maximum fits its own bucket. Add the remaining $e-1$ completions at $H$. The resulting $Z$ satisfies \eqref{eq:completion} for both masks, so their profile sets intersect. Connecting along a sequence of rank steps proves the claim. The sums in question vary by at most one along an edge.
+\end{proof}
+
+\topic{Scope of the graph argument}
+The proof uses connected sets of witnesses and a shared witness for adjacent choices, a known way to lift paths \cite{gopalan}. Here the shared witness exists for a concrete reason. One exit not forced by the retained set suffices to accommodate both records involved in a rank step. This remains true if their dates are far apart.
+
+The graph need not preserve the distance between every pair of vertices. With exits 1 and 3, $H=5$, one retained record and $s=0$, the sorted completed dates $(1,5)$ and $(3,5)$ give profiles at distance two in daily $\ell^1$. A two-step path would need $(2,5)$, which retains neither record. The two families connect through $(1,3)$ instead.
+
+\subpage{A single ordered choice for all totals}\label{sec:universal}
+Write $U$ for the upper total in \eqref{eq:envelope} and $L_e$ for the lower total when $s=n-k-e$. The sets $\Zset_e$ are nested. A profile feasible at $e<b$ can finish one more omission at $H$, preserving its coordinates before $H$.
+
+\begin{theorem}[Simultaneous monotone selection]\label{th:joint}
+If $b>0$, there is a single list $(z^w,R^w)$, $L_b\le w\le U$ integer, with $R^w\in\Rset$. For \emph{every} $1\le e\le b$ and $L_e\le w\le U$, the profile $z^w$ has area $w$ in survivor counts and admits $Z_H=k+e$ with retained prefix $R^w$. At a given total one can fix a labelled mask and a suffix across all these choices of $e$. As $w$ decreases by one, $z^w$ increases by one in one coordinate. Thus all non-top slices share initial segments of one shortest path when read from largest to smallest area.
+\end{theorem}
+\begin{proof}
+Starting at $P$, consider feasible rank steps towards $C$. From among them choose one with largest destination date $\alpha$, writing $\beta$ for the date vacated. Such a step exists by Lemma~\ref{lem:rank} and termination follows as before. For consecutive steps,
+\begin{equation}\label{eq:order}
+                    \alpha_{\rm next}\le\beta_{\rm current}.
+\end{equation}
+Indeed a step starting its changed block strictly after $\beta$ would use unchanged counts even at its predecessor. Its rank, present date, and the global list for that rank are unchanged. Every test of the move, including the step out of its block, would already have passed. That would contradict the largest-destination choice.
+
+Start with one omitted record completing at $z=H$ and all others surviving $H$. At a step $\beta\to\alpha$ the current $z$ satisfies $z\ge\alpha$. The old mask has an omission at $\alpha$. Assign the completion at $z$ to it and move $z$ back to $\alpha$ a day at a time. Each step increases exactly one completed count before $H$. Switch the retained exit from $\beta$ to $\alpha$, leaving both completion dates in place. The free completion is now at $z=\beta$. Equation~\eqref{eq:order} lets us continue.
+
+Upon reaching $C$, the first omitted date is at most $z$. If a switch has occurred the last vacated date supplies such an omission. Reassign the free finish to that earliest omission, exchanging assignments with a survivor if necessary. Then move it there. We have reached $L_1$. For $e=2,\ldots,b$, introduce one more finish at $H$ and move it to the $e$-th earliest omission of $C$. This reaches $L_e$ by \eqref{eq:envelope}. The same construction works if $P=C$.
+
+At switches or at insertion of a finish on day $H$ the pre-horizon vector does not change. For a repeated vector keep the earliest realizing history and mask. All later required finishes can be added at $H$ under that same mask. Thus every initial segment has the stated joint property. Each actual edge changes the total by one in the same direction. This attains the $\ell^1$ lower bound on path length.
+\end{proof}
+
+\subpage{Reading the selection one row at a time}\label{sec:illustration}
+If $\sigma(w,s)$ denotes the resulting vector of survivors including day $H$, then
+\[
+  \|\sigma(w,s)-\sigma(w',s')\|_1=|w-w'|+|s-s'|.
+\]
+The pre-horizon vectors are ordered, so their distance equals the absolute difference in their sums. This is a distance-preserving choice of representatives. It does not make the entire feasible graph isometric.
+
+\pic{section}{\textbf{One choice of daily counts serves two survivor counts.}
+Four records exit at days 1, 2, 4 and 8. Retain two, start at 0 and cap at 10. The cells give numbers alive after each day. Adjacent rows differ in one cell. Above the line, the same pre-horizon row works for either zero or one survivor at day 10. Below it only zero works. The maximum of two survivors is treated separately.}{fig:section}
+
+For instance, the row with total 17 uses the retained dates 1 and 2. Its other two records finish at 4 and at either 10 or 11. Those last alternatives disagree at the landmark and agree at every earlier age. Figure~\ref{fig:section} gives one representative per non-top total. For example, at $W=30$ and $s=1$, both $(4,8,8,11)$ and $(2,8,10,11)$ work as completed dates, with different profiles.
+
+\topic{Why the maximum has to be excluded}
+At $s=\stopv$ every omission through $H$ must survive past it. In the example the top totals 26 and 29 force the unique retained pairs $(2,4)$ and $(1,8)$, respectively. Their survivor profiles cross. Hence even a selection that asks only for pointwise order, without unit steps, need not include all the top totals. The maximum count calls for a different description.
+
+\subpage{The geometry at maximal survival}\label{sec:top}
+At $s=\stopv$ the completed profile is just $Z=R$ through $H$. Give each pre-horizon day a weight $w_t\ge0$, write $v(u)=\sum_{a\le t<u}w_t$, and define
+\[
+    d_w(R,V)=\sum_{t=a}^{H-1} w_t|R_t-V_t|.
+\]
+Join profiles at distance at most $\delta\ge0$. In each sorted list of distinct values $v(\Tset_j)$, cut between adjacent values more than $\delta$ apart.
+
+\begin{theorem}[Exact components]\label{th:partition}
+Two profiles are in the same component if and only if for each rank $j$ their values $v(\tau_j)$ are in the same uncut piece. The smallest threshold connecting all profiles is the largest adjacent spacing on any rank list, or zero if none. For the hit model this equals the largest total weight between consecutive occupied dates on which the prefix count varies.
+\end{theorem}
+\begin{proof}
+For each $t$, the ranks already reached form an initial segment. Hence
+\begin{equation}\label{eq:distance}
+ d_w(R,V)=\sum_{j=1}^k |v(\tau_j(R))-v(\tau_j(V))|.
+\end{equation}
+An edge cannot cross a cut in any list. For the converse, go from both paths to their pointwise maximum, whose $j$-th date is the earlier of the two. Lemma~\ref{lem:rank} visits each intervening rank date one at a time. Every step then costs at most $\delta$. Each cut separates some pair of profiles by definition of the lists. In the hit model every intermediate occupied date can be used, as proved after the lemma. A varying prefix is equivalent to at least one rank being able to fall on either side of that interval.
+\end{proof}
+
+\topic{Gaps in weighted totals}
+Let $\mathcal D$ collect the positive adjacent spacings on the transformed rank lists, with multiplicity. Let $\mathcal G$ denote the spacings of distinct attainable weighted survivor totals. For every $\lambda\ge0$,
+\[
+         \sum_{g\in\mathcal G}\plus{g-\lambda}
+          \ \le\ \sum_{d\in\mathcal D}\plus{d-\lambda}.
+\]
+Along a chain from $P$ to $C$, each positive spacing is spent once as a decrease in the weighted total. Adding the other totals merely splits these steps, and $\plus{x-\lambda}+\plus{y-\lambda}\le\plus{x+y-\lambda}$ for $x,y\ge0$. One retained rank can give equality. Scalar gaps alone need not identify the components.
+
+\page{Can the same choice include maximal survival?}\label{sec:extend}
+For this question use unit day weights and $b>0$. We may take the selected masks in $\Rset$ since clipping preserves both completed profiles and pointwise order of retained counts. A \emph{full selection} chooses one pre-horizon vector and one mask at every attainable total, valid at \emph{all} feasible survivor counts for that total. The completed exit vectors must increase pointwise as the total decreases. Optionally require the same order of the retained counts. Ordering counts does not mean nesting identities.
+
+\topic{A finite order of moves}
+For each rank $j$, every pair of successive dates $\alpha<\beta$ on $\Tset_j$ defines an event $E=(j,\alpha,\beta)$ of length $\ell_E=\beta-\alpha$. A path has executed $E$ if $R_\alpha\ge j$. Write $F\preceq E$ if execution of $E$ always implies execution of $F$.
+
+\begin{lemma}[When all top totals fit in a chain]\label{lem:order}
+Let $M=\sum_{j=1}^k(|\Tset_j|-1)$. Every maximal chain of retained prefixes has $M+1$ vertices. Such a chain realizes all distinct top totals if and only if
+\begin{equation}\label{eq:grade}
+         \ell_E=\ell_F\quad\text{whenever $E,F$ are incomparable}.
+\end{equation}
+In that case every maximal chain does so.
+\end{lemma}
+\begin{proof}
+Event sets distinguish paths and are closed under union and intersection. The empty and full sets correspond to $P$ and $C$. A path from $P$ to $C$ in Lemma~\ref{lem:rank} adds events singly, so no two distinct events imply one another in both directions. Each principal ideal is the intersection of the sets containing its generator. Every ideal is a union of these, hence feasible. Maximal chains are exactly the orders of adding events consistent with precedence.
+
+For an incomparable pair, first add the union of their strict predecessors. The next two moves may occur in either order with identical endpoints. Different lengths give two distinct intermediate totals, so there are more than $M+1$ attainable values. Conversely, any two legal orders differ by adjacent interchanges of incomparable events. To see this, move each next desired event left past the others while preserving the common initial segment. Under \eqref{eq:grade} these interchanges preserve every cumulative length. Every ideal occurs in some order and each move decreases area by its length.
+\end{proof}
+Thus the grading test needs no enumeration of top totals. By checking whether $R_{\alpha_E}\ge j_E$ and $R_{\alpha_F}<j_F$ can hold together we can test $F\preceq E$ using only unary restrictions.
+
+\subpage{An exact test for extension}\label{sec:test}
+\begin{theorem}[Moving a retained exit to the horizon]\label{th:test}
+A full selection exists exactly when \eqref{eq:grade} holds and there is a maximal chain with the following property. Before each move from $\beta$ to $\alpha$ of length greater than one with $\beta<H$, the old path $X$ also permits
+\begin{equation}\label{eq:postpone}
+        X^-_t=X_t-\ind\{\beta\le t<H\},\qquad X^-\in\Rset .
+\end{equation}
+If the retained counts must also be ordered, the criterion is \eqref{eq:grade} and the absence of all such moves.
+\end{theorem}
+\begin{proof}
+The selected top profiles form a chain covering every distinct top total. It is maximal, as a strictly intermediate path would have a different intermediate total. Lemma~\ref{lem:order} gives \eqref{eq:grade}. Each cover moves one rank $j$ between successive feasible dates.
+
+For this cover the old path equals $j-1$ on $[\alpha,\beta)$ and the new one equals $j$ there. Both top endpoints must also represent their totals in the first positive slice $e=1$. All intermediate totals occur in that slice. Between the two endpoints a monotone integer profile must therefore have the form
+\[
+             Z_t=X_t+\ind\{p\le t<\beta\},\qquad \alpha<p<\beta,\quad t<H .
+\]
+Its single residual finish must occur by $p$. Otherwise the retained rank $j$ first occurs at $p$, impossible by its list. If $\beta<H$, the retained path must then equal $X_t-1$ from $\beta$ to $H-1$. Splice this tail to $X$ before $\beta$. The step into $\beta$ is legal because $X_{\beta-1}=j-1\le X_\beta-1\le X_\beta$ and the witness satisfies its band. This proves \eqref{eq:postpone}. The decrease at $\beta$ precludes ordered retained counts.
+
+Conversely, use $X^-$ for each interpolant, or $X$ itself if $\beta=H$. The original rank step proves an omission is available at $\alpha$. Finish it at $p$. This realizes exactly the displayed profile. Use the top masks at their own totals. At $C$ complete the earliest omissions successively as in Theorem~\ref{th:joint}. Nesting supplies the other slices. If no long move vacates a date before $H$, the masks are ordered as well.
+\end{proof}
+
+\topic{Two different obstructions}
+With dates 1 and 3, $H=4$ and $k=1$, the two top profiles are ordered. Total 6 in slice 1 forces both completions at 3. A profile between the top endpoints would require dates 2 and 4. With dates $1,3,5$, $H=5$ and $k=1$, moving 3 to 1 can use a retained exit at 5 during interpolation. Completed counts can be ordered even though the retained counts cannot.
+
+\input{priority}

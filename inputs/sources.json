@@ -1,0 +1,41 @@
+[
+  {
+    "bytes": 671744,
+    "git_blob": "78a80036ed913af07f0bca0a06887d29f9cac017",
+    "name": "mouse_study.db",
+    "sha256": "6da5dd1c88600a0fd2af4cd9102a728e897a3226f13c3a0debedd0cc12f14552",
+    "url": "https://raw.githubusercontent.com/levfoundation/rmr1/80de8e5edde9597857690c872bdabf52bd8c6652/data/mouse_study.db"
+  },
+  {
+    "bytes": 1049,
+    "git_blob": "b3f0bb97216b2d9eceaab8f3c03f6aef9b118839",
+    "name": "group_description.csv",
+    "sha256": "18cead33648c3534b94c2a849d8fd7f6c06a004eaa63d9da3eff4496716acb3d",
+    "url": "https://raw.githubusercontent.com/levfoundation/rmr1/80de8e5edde9597857690c872bdabf52bd8c6652/data/group_description.csv"
+  },
+  {
+    "bytes": 85543,
+    "git_blob": "f9846809267d8783ac068c5125b7bb60ae0ff9e9",
+    "name": "survival_data.json",
+    "sha256": "c3a522f374aaee2854ae5f9df1c7720088910cdcc80b21f5a236b9ffed5e5c05",
+    "url": "https://raw.githubusercontent.com/levfoundation/rmr1/80de8e5edde9597857690c872bdabf52bd8c6652/data/survival_data.json"
+  },
+  {
+    "alt": "Figure 1: The drop-off effect in female cohorts (None vs. Rapamycin vs. No Rapamycin vs. All).",
+    "bytes": 99027,
+    "name": "short-F.jpg",
+    "sha256": "5f053ef66b837917cf1aab1e66547c477aa59dc4a0a8d583b1f80ae867fc8115",
+    "source": "https://levf.org/rmr-program/rmr1/rmr1-discussion-conclusions/",
+    "type": "image/jpeg",
+    "url": "https://i0.wp.com/levf.org/wp-content/uploads/2026/04/import-1775136843307-zb08wq.webp?resize=1525%2C996&ssl=1"
+  },
+  {
+    "alt": "Figure 2: Synergistic lifespan extension in male cohorts (None vs. Rapamycin vs. All).",
+    "bytes": 94163,
+    "name": "short-M.jpg",
+    "sha256": "7910a22b1e6f422dad843c5003caa31b5f3718b86b047563cba2df3495a2cb8f",
+    "source": "https://levf.org/rmr-program/rmr1/rmr1-discussion-conclusions/",
+    "type": "image/jpeg",
+    "url": "https://i0.wp.com/levf.org/wp-content/uploads/2026/04/import-1775136845148-adl6mg.webp?resize=1526%2C997&ssl=1"
+  }
+]

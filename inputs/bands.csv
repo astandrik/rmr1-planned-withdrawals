@@ -1,0 +1,9 @@
+panel,legend,cut,fixed_axis,target_px,target_radius_px,read_axis,direct_center_px,lower_px,upper_px,anchor_ids,status,later_positive_ink
+F,None,age1000,x,987,2,y,,814,870,FN_L|FN_R,blue_turn_and_dark_overlay,FN_R
+F,None,level50,y,490,2,x,,566,611,FN_U|FN_B,plateau_compatible_with_grid,
+F,Rapamycin,age1000,x,987,2,y,,651,680,FR_L|FR_R,red_turn_at_edge_of_dash,FR_R
+F,Rapamycin,level50,y,490,2,x,,710,814,FR_U|FR_B,trace_covered_by_All,
+M,None,age1000,x,900,2,y,697,691,703,MN_0,direct_blue_stroke,MN_R
+M,None,level50,y,484,2,x,,701,745,MN_U|MN_B,plateau_compatible_with_grid,
+M,Rapamycin,age1000,x,900,2,y,,682,690,MR_L|MR_R,gap_between_two_orange_dashes,MR_R
+M,Rapamycin,level50,y,484,2,x,,761,803,MR_U|MR_B,plateau_compatible_with_grid,

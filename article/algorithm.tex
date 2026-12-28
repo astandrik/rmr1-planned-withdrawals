@@ -1,0 +1,50 @@
+\page{Changing dates and rules}\label{sec:alg}
+\topic{What breaks when a registry date can move}
+Let $a=0$, $H=6$. Take exits $2,3,5$ and one integer exit $x\in[1,4]$. Retain three. Require $R_4=3$, a hit of 1 on $[1,2]$, and a hit of 2 on $[2,3]$. The record at 5 must be withdrawn. If $x=2$ or $3$, a tied jump misses a required count. Both $x=1$ and $4$ work. At $s=0$ the achievable totals are
+\[
+                     \{11,12,14,15\}.
+\]
+This is a non-top slice, since one record can cross 6. For $q$ disjoint copies of the first block, shift the dates of block $j=0,\ldots,q-1$ by $4j$ and both target counts by $3j$. Add one last exit at $4q+1$, retain $3q$ records, set $H=4q+2$ and require $R_{4q}=3q$. Each flexible exit independently changes the total by 3. At $s=0$ the last finish contributes just two alternatives differing by one. There are $q+1$ separate integer intervals.
+
+\topic{The calendar used in the application}
+Our uncertain rows have release dates $\rho_i$ and a common last day $T$. Each can take any integer date in $[\rho_i,T]$. Let $F_t$ be the number of fixed exits by $t$ and $A_t^{\rm rel}$ the number of releases by $t$. Use a layered graph with state $(d,y)=(D_t,R_t)$. From $(d',y')$ require
+\[
+ \begin{split}
+   d-d'&\ge F_t-F_{t-1},\quad d\le F_t+A_t^{\rm rel},\\
+   0&\le y-y'\le d-d',\qquad 0\le d-y\le r .
+ \end{split}
+\]
+Impose each observation's band and crossing tests, the count rules in Section~\ref{sec:timing}, and terminal state $(n,m)$. A withdrawal cutoff $u$ means $D_u-R_u=r$. Remove vertices without a path to that end. A path can be labelled by filling its additional exits in release order. This works since previous choices have no distinct earlier deadlines. Choose the required number of retained rows at each date, respecting any permitted order within ties. Conversely every labelled solution gives such a path. The construction does not settle general individual deadlines.
+
+\subpage{Extrema and integer support with a moving calendar}\label{sec:dynamic}
+For a feasible state $(d,k')$ at $H$, set $f=n-s-k'$. It suffices to consider $0\le f\le d-k'$. Here $k'$ need not be the minimum terminal retained count across calendars. For a given path, the smallest and largest pre-horizon counts alive at state $(x,y)$ are
+\[
+              n-\min(x,y+f),\qquad n-y.
+\]
+As in Theorem~\ref{th:bounds}, finish the earliest $f$ omissions on their dates or put all $f$ finishes at $H$. Thus shortest and longest paths with these respective daily costs give sharp extrema. Store a predecessor at each optimization and extend a minimizing or maximizing prefix through the retained graph.
+
+\topic{An exact second calculation}
+Maintain sets of integer totals at each state, indexed by the number of omissions already designated to survive past $H$. On an edge into day $t\le H$ let $g=d-d'$ and $j=g-(y-y')$. For each $0\le i\le j$ add $i$ to that index and add to the total any integer in
+\[
+ \big[\,g(t-a)+i(H-t),\quad g(t-a)+j(H-t)\,\big].
+\]
+The $i$ marked omissions all receive the full remaining area. The other $j-i$ take independent lengths from 0 through $H-t$, so no value in the increment interval is missing. At $H$ add $(n-d)(H-a)$ to the total and $n-d$ to the marked index to get $s$. Unions on incoming edges give exactly the support by induction. If $A=n(H-a)$, a straightforward implementation uses up to $n+1$ sets of $A+1$ bits per count state. One may retain only consecutive layers for feasibility. Explicitly shifting by each possible increment costs time depending on numeric areas as well as the number of edges. This calculation does not give a polynomial bound in binary date length.
+
+\topic{Time compression}
+Keep fixed dates, releases, the origin, $H$, terminal date, observation endpoints and the cutoff. Between consecutive retained dates with no additional restrictions, at most as many other distinct dates can be occupied as there are flexible rows. Packing these events to the left in their original order preserves ties and hit feasibility. For area calculations we keep every possible pre-horizon day whenever a movable exit is at risk. A constant stretch of length $u$ contributes $u$ times its daily cost. With $N$ layers there are at most $N(n+1)(m+1)$ count vertices before pruning. This is a state bound, not a bound on attainable histories.
+
+\subpage{Eligibility at ties and scheduled collections}\label{sec:timing}
+The public design specifies 12 planned tissue collections per original group of 50, with declining batches triggered by within-group survival \cite{design,oct}. We translate the survival landmarks 40, 28, 16 and 8 remaining into four withdrawal batches of sizes $4,4,2,2$. Under immediate execution this gives withdrawal positions
+\begin{equation}\label{eq:ranks}
+          11\text{--}14,\quad23\text{--}26,\quad35\text{--}36,
+             \quad43\text{--}44
+\end{equation}
+in an ordered list of all 50 exits. These positions are an idealization. We did not recover a dated collection log.
+
+\topic{Three readings of timing}
+In the broad model, test every $0\le r\le12$ with no minimum rank. In the delay model take $r=12$ and require that the $j$-th withdrawal follow at least $g_j$ retained exits, with $g_j$ equal to $10,18,26,32$ in the four successive batches. In the immediate model require the exact positions \eqref{eq:ranks}. The delay model permits waiting. The individual rank restrictions check neither the planned balance between mock and naive procedures nor random selection, simultaneous collection of each batch or a particular date. Calendar order is fixed across days. In the delay model, retained exits may come first on a tied day. Exact positions permit interleaving.
+
+For nondecreasing $g_j$ put $q(d)=\#\{j:j+g_j\le d\}$. In the delay model $d-y\le q(d)$ at every day end is necessary and sufficient. To see sufficiency, place that day's retained exits first. The last withdrawal in the day then has the largest requirement and enough predecessors. In the immediate model use equality and the prescribed positions. For fixed $D$ both conditions are unary bands.
+
+\topic{A full-day lag is different}
+If all qualifying exits must be on strictly earlier days, test $g_{d-y}\le y'$ on any step with a new withdrawal. This rule may destroy the lattice property. On dates $1,2,2,3$ with $g=(0,1)$, retaining $(2,2)$ or $(1,3)$ works. Their pointwise minimum retains $(2,3)$, which forces the second withdrawal on day 2 with no earlier retained exit. For this sensitivity we use the graph and assert no general two-mask theorem. None of these rules models unreported selection on health or treatment adherence.

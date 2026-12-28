@@ -1,0 +1,4 @@
+PASS 1080 combinations of reading, calendar and group
+Earlier summaries 1080 differences 0 []
+PASS all 221 rectangles including time, vertical bounds, and intersection semantics
+PASS 202 keyed date records

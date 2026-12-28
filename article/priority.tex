@@ -1,0 +1,58 @@
+\subpage{Deciding whether an order works}\label{sec:poly}
+Keep fixed dates through $H$, unit day weights, $b>0$ and terminal retained count $k=\min K$. A \emph{word} lists every ordinary event of Lemma~\ref{lem:order} once, respecting ordinary precedence. We write ranks in place of events, since the moves of each rank have a fixed order. A move $E=(h,\alpha,\beta)$ is \emph{long} if $\beta-\alpha>1$ and \emph{guarded} if also $\beta<H$. Call a move of length one a unit move. Length always counts calendar days.
+
+We distinguish the following three tests at the present row $X$.
+\begin{itemize}
+\item An event is \emph{ready} if it is unexecuted and every strict ordinary predecessor has been executed.
+\item It is \emph{slack-ready} if it is ready and, whenever guarded,
+\begin{equation}\label{eq:extra}
+                     X_t>P_t \qquad(\beta\le t<H).
+\end{equation}
+\item It is \emph{enabled} if it is ready and, whenever guarded, the shifted row $X^-$ in \eqref{eq:postpone} is feasible, including all windows.
+\end{itemize}
+A word is \emph{successful} if every move is enabled when taken. A \emph{slack word} passes the second test throughout. The inequality $X^-\ge P$ shows that every successful word is a slack word.
+
+For the ordering question alone we can weaken the equal-length condition \eqref{eq:grade} to
+\[
+ \hypertarget{guard.unit}{\textup{(L)}}\qquad
+ \text{Every guarded event is comparable to every unit event.}
+\]
+Comparisons here refer to the ordinary order, before imposing \eqref{eq:extra}. Equivalently, no ordinary row has both types ready. Indeed, two incomparable events are ready together after their strict predecessors. With dates $1,3,3,6,6$, $H=6$ and $m=k=2$, the words $112$ and $121$ both succeed. All moves are long, but at $(3,6)$ the two choices have lengths 2 and 3. The five top totals $22,24,25,27,30$ cannot fit on a chain of four vertices. In these examples $a=0$ and tuples of dates represent retained rows.
+
+\begin{theorem}[Priority for slack]\label{th:priority}
+Under the fixed-date hypotheses above and \compcond{}, a successful word exists exactly when a slack word exists. Add to ordinary precedence a requirement for each test in \eqref{eq:extra}. If $C_t=P_t$ reject. Otherwise draw an arrow into $E$ from the event that first raises column $t$ to $P_t+1$. A slack word exists exactly when there is no rejection and the augmented graph is acyclic. In this case taking the smallest slack-ready rank at each step produces a successful word. For full selection of the completed profiles, require \eqref{eq:grade} as well.
+\end{theorem}
+
+\begin{proof}
+Each variable threshold $X_t\ge j$ has one activating event. It moves rank $j$ to the last date in $\Tset_j$ at or before $t$ from the next date. This proves the graph characterization, including rejection of loops. Ordinary predecessors have rank at most that of the event by the increasing-rank construction of Lemma~\ref{lem:rank}. Assume all tests possible and the graph acyclic. Every prefix chosen by the priority rule then has a \emph{slack} continuation. We must prove exact feasibility of the priority word.
+
+Right after any long move, every column from its destination through $H-1$ exceeds $P$. The move raises its own block, and \eqref{eq:extra} covers the rest when present. This property persists.
+
+\emph{Passing a smaller rank.}
+Suppose the rule chooses $F$ of rank $f$ at row $V$ while a smaller rank is unfinished. In a slack continuation after $F$, let $J$ be the first move of rank less than $f$. All its ordinary predecessors were already executed at $V$, since every intervening rank is at least $f$. Thus $J$ was ready. It must have been guarded and blocked by \eqref{eq:extra}. As a distinct ready move, $F$ is incomparable with $J$ and hence long by \compcond{}.
+
+Take any tight column $p$ of that test, so $V_p=P_p$. If $f\le V_p$, the source of $F$ is at or before $p<H$. Then $F$ itself is guarded and blocked at $p$. Hence $f>V_p$. Before $J$ executes, some move must first raise $p$. It has rank $V_p+1$ and is $F$ or one of the intervening moves. Consequently
+\[
+                         f=V_p+1=P_p+1.
+\]
+Such an $F$ cannot raise a column $i$ already raised by a long move. All columns from $i$ onwards before $H$ would then exceed $P$, forcing $p<i$. But $f\le P_i+1$ cannot raise $V_i\ge P_i+1$.
+
+\emph{Checking the shift.}
+For a guarded event $E$ of rank $h$ at row $X$, the shifted row is between $P$ and $X$, so all unary bands hold. At $\beta$ a positive increment shrinks by one. At $H$ the new predecessor is at least $P_{H-1}$, which permits reaching $k$. For a ceiling with $B_i(x)\le B_i(x-1)+1$, internal steps also stay feasible when both counts decrease by one. In that special case every slack word succeeds, without \compcond{}.
+
+For general ceilings suppose an internal step fails at $\beta<i<H$. Put $x=X_{i-1}$, $y=X_i$. Then
+\[
+  x\ge h,\qquad y\ge B_i(x-1)+2\ge x+1,\qquad
+  P_i\le B_i(P_{i-1})\le B_i(x-1)\le y-2 .
+\]
+Earlier moves $J,F$ therefore raised column $i$ to $y-1,y$, respectively. The move $F$ passed the unfinished rank $h$.
+
+The move $J$ was long. If $y-1>h$, it was incomparable with $E$, since no higher rank can be required by $E$ and $J$ occurred first. Use \compcond{}. If $y-1=h$, then $x=h$ and $B_i(h-1)=h-1$. Rank $h$ cannot land at $i$. To raise column $i$ it had to move from strictly after $i$ to strictly before it. Thus $F$ raised a column already raised by a long move, a contradiction. The last assertion follows from Theorem~\ref{th:test}.
+\end{proof}
+
+\topic{What the algorithm costs}
+Take the prefix bands, the ceiling table and suffix feasibility as given. Include $H$ among the $d$ columns formed from occupied dates, even if it is empty. Aggregate bands over constant stretches and retain actual day differences. The layered graph through $H$ restricted to counts $0,\ldots,k$ has $O((d+1)(k+1)^2)$ possible arcs. An initial pass in both directions finds viable transitions. A transition crossing rank $j$ witnesses an attainable date for it. There are $M\le kd$ events. For each event force its threshold by a unary bound. One further forward and backward pass gives the least path containing it and hence every ordinary predecessor. With threshold lookups tabulated, pair comparisons and slack arrows take $O(M^2+Md)$ additional tests. A rank-prioritized topological sort needs at most $O(M^2+Md)$ operations using a scan of ready vertices and updating indegrees.
+
+This decides existence and returns one word in polynomial time for explicit records and compressed input. If $k$ is unknown, find it first on the graph for counts through $m$, with the permitted terminal states. Listing one vector per total can require work proportional to the numeric range of the total, even with binary dates. The moving-date calculation in Section~\ref{sec:dynamic} has its own cost.
+
+\input{hits}

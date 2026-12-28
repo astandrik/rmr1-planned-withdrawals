@@ -1,0 +1,99 @@
+Input mode: from the pinned 202-row ledger
+Independent reconstruction 202 221
+F1 50 0 2 10740
+F2 47 3 15 15724
+M1 48 2 13 14794
+M2 47 3 14 16279
+M2+ 49 3 14 16623
+PASS 1080 combinations of reading, calendar and group
+cases 176
+components 971
+runs 3082
+joint 1463
+profiles 5162
+differences 100
+Verified conditional endpoints against all integer supports; 3136 extremizers written
+Cases, feasible 176 134
+PASS four labelled-by-age histories, all A readings, block upper certificate and 18-profile illustration
+A further half a percentage point 13255 43.36 12.92
+Four rounded constraints [{'label': 'FK05', 'latest': 687, 'upper_pct': 84, 'latest_wide_shift': 681, 'upper_wide': '644/783', 'D': 7, 'retained_floor': 7, 'omitted_cap': 0}, {'label': 'FK12', 'latest': 813, 'upper_pct': 52, 'latest_wide_shift': 811, 'upper_wide': '397/783', 'D': 23, 'retained_floor': 19, 'omitted_cap': 4}, {'label': 'FK14', 'latest': 867, 'upper_pct': 28, 'latest_wide_shift': 864, 'upper_wide': '211/783', 'D': 36, 'retained_floor': 28, 'omitted_cap': 8}, {'label': 'FK16', 'latest': 931, 'upper_pct': 13, 'latest_wide_shift': 927, 'upper_wide': '1/9', 'D': 44, 'retained_floor': 34, 'omitted_cap': 10}]
+All {'selected': 'FK05|FK12|FK14|FK16', 'upper_control': 13101, 'chosen': '688|688|689|700|814|815|815|822|868|876|932|932', 'gain': 2361, 'Lminus': 2322, 'weak': 800}
+First failure budget under raw no-plot and under recomputed floor with four readings [14, 22, 9, 15]
+design 40
+shifts 6
+supplement 6
+Male, wide and shifted 788 1269/1624 required 9 available 8
+No grip plus chart {'policy': 'noGrip', 'panel': 'F2', 'low': '14923', 'high': '17049', 's_low': '14', 's_high': '27'}
+PASS 3136 labelled endpoints, 49388 reading constraints, 5 rejected mutations
+EXHAUSTIVE {'empty': 13033, 'tested': 5915, 'strong_possible': 5639, 'ungraded': 8, 'blocked_rank': 268, 'completed_possible': 5650, 'different_answers': 11, 'lipschitz': 1323, 'precedence_checks': 97}
+SEEDED {'tested': 4500, 'strong_possible': 3031, 'ungraded': 457, 'blocked_rank': 1012, 'completed_possible': 3126, 'different_answers': 95, 'lipschitz': 4500, 'precedence_checks': 1012}
+PASS top extension, unordered versus ordered retained masks, and the precedence test
+PASS F1 2362 totals, 19484 pairs, 11 selected masks, 17 rank moves
+PASS F2 1170 totals, 9773 pairs, 12 selected masks, 46 rank moves
+L extrema at smallest and largest survivor advantage [[2322, 4011]] [[3438, 6167]]
+125.06 days occurs at these percentage point differences: [26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+PASS projections of all paired female cases 823
+PASS 101 pixel centers, 45 lower half-column conventions
+Filled and substituted 50
+PASS 11 hits, retained count 23 first at 912 with 30 exits and at 949 with 31
+PASS missing common coordinate optimum after a denominator union
+PASS distinct profiles for one selected pair
+dated free exact paired values 69700
+dated delayed exact paired values 58907
+dated strict exact paired values 58907
+loss free exact paired values 81886
+loss delayed exact paired values 63161
+loss strict exact paired values 63161
+PASS projected 1078168416 arm pair combinations, six primary choices
+PASS 25 and 37 primary pre-denominator boxes, 39 extra fragments, 19 sparse constraints
+EXHAUSTIVE PRIORITY {'empty': 13033, 'yes': 5650, 'impossible': 161, 'nonlinear_nonempty': 4592, 'nonlinear_weak_only': 2, 'cycle': 96, 'unequal': 8}
+SEEDED PRIORITY {'impossible': 2520, 'yes': 6173, 'unequal': 913, 'cycle': 394, 'nonlinear_nonempty': 4544, 'nonlinear_weak_only': 106}
+PASS five successful orders out of six. Only 312 fails after 112.
+PASS primary calendars {'F1': {'reason': 'unequal', 'events': 17, 'pair': [(8, 688, 689), (20, 815, 822)], 'ordered': False}, 'F2': {'reason': 'unequal', 'events': 46, 'pair': [(15, 860, 864), (16, 864, 867)], 'ordered': False}}
+D F1 A boxes, pre-H boxes, events, guards, L (14, 14, 17, 14, False) empty interiors, fixed penultimate count 35
+D F2 A boxes, pre-H boxes, events, guards, L (11, 7, 46, 46, True) empty interiors, fixed penultimate count 24
+FLAT 2 to 8 intervening moves {'families': 7, 'unsuccessful': 0, 'multiple': 7, 'orders': 14, 'strict': 0, 'insertions': 7}
+ORDERS {'families': 2002, 'unsuccessful': 1461, 'multiple': 252, 'orders': 1598, 'strict': 386, 'insertions': 2036, 'strict_descents': 1026}
+PASS least-enabled greedy direction, insertions and strict-progress adjacent descents
+PASS 1-6 moving-window blocks, unique crossing top points, strict-date examples
+PASS calendar vs independent labelled histories {'fixed': 452, 'feasible': 1247, 'values': 9288, 'empty': 953}
+PASS denominator, tie, and incompatible subset controls
+EXHAUSTIVE {'rejected': 9858, 'feasible': 22092, 'profiles': 36960, 'slices': 41178, 'noninterval': 2867, 'tight_nonunit': 2867, 'hierarchies': 80015, 'nontop': 19086, 'connected': 19086, 'pairs': 12458, 'disconnected_at_top': 2922}
+SEEDED {'feasible': 2750, 'profiles': 4824, 'slices': 5721, 'noninterval': 210, 'tight_nonunit': 177, 'hierarchies': 12537, 'nontop': 2971, 'connected': 2971, 'disconnected_at_top': 246, 'pairs': 3046}
+PASS minimum-end reduction, single-day connectivity and two weighted component hierarchies
+EXHAUSTIVE {'rejected': 18540, 'feasible': 42165, 'profiles': 66574, 'slices': 75114, 'nontop': 32949, 'noninterval': 5147, 'tight_nonunit': 5147}
+SEEDED {'feasible': 3100, 'profiles': 7413, 'slices': 6628, 'nontop': 3528, 'noninterval': 477, 'tight_nonunit': 428, 'rejected': 400}
+PASS lower and upper vectors, compressed moves and all nonterminal slices
+Counterexample 1,2,3 verified
+EXHAUSTIVE {'empty': 189765, 'feasible': 17619, 'component_tests': 74282, 'nested': 7227, 'section_nodes': 23836, 'sections': 7227, 'comparable': 3868}
+SEEDED {'feasible': 3000, 'component_tests': 13469, 'nested': 5105, 'section_nodes': 22404, 'sections': 5105, 'comparable': 1657}
+PASS rank steps, partitions, scalar spacing bounds and a common nested chain
+D,k 2 1 families 3 instances 9
+D,k 3 1 families 7 instances 63
+D,k 3 2 families 31 instances 279
+D,k 3 3 families 116 instances 1044
+D,k 4 1 families 15 instances 405
+D,k 4 2 families 156 instances 4212
+D,k 4 3 families 1539 instances 41553
+D,k 5 1 families 31 instances 2511
+D,k 5 2 families 781 instances 63261
+ORACLE {'adjacent': 351644, 'cases': 113337, 'complete': 54705, 'dead_prefix': 3096, 'dead_prefix_graded': 692, 'dead_prefix_strict': 112, 'dead_start': 31241, 'families': 2679, 'feasible_intervals': 1222400, 'grade': 51099, 'guard_failure': 5192, 'insertions': 916030, 'intervals': 1463773, 'newly_blocked': 1536, 'nontrivial_word_graphs': 321307, 'ordinary_targets': 505366, 'strict': 35208, 'tested': 85946, 'valid_targets': 369398, 'weaker': 34847, 'words': 976331}
+PASS actual interpolation, down-sets, greedy checks and swap/insertion orders
+stranded {'P': (7, 7, 7), 'C': (1, 5, 5), 'grade': True, 'separated': True, 'exact': ['11123', '11213'], 'dead': ['1123'], 'greedy': '11123', 'greedy_finishes': True, 'augmented': ['11123', '11213', '11231'], 'paths': 8}
+different-long-spacings {'P': (6, 6), 'C': (1, 3), 'grade': False, 'separated': True, 'exact': ['112', '121'], 'dead': [], 'greedy': '112', 'greedy_finishes': True, 'augmented': ['112', '121'], 'paths': 5}
+unit-step {'P': (5, 5, 5, 7), 'C': (1, 4, 4, 5), 'grade': False, 'separated': False, 'exact': ['112413', '114123', '114213', '141123', '141213'], 'dead': ['11234', '11243', '11423', '14123'], 'greedy': '11234', 'greedy_finishes': False, 'augmented': ['112341', '112413', '112431', '114123', '114213', '114231', '141123', '141213', '141231'], 'paths': 15}
+false-positive {'P': (4, 5, 6), 'C': (1, 4, 4), 'grade': False, 'separated': False, 'exact': [], 'dead': ['123'], 'greedy': '123', 'greedy_finishes': False, 'augmented': ['1231'], 'paths': 7}
+five-of-six {'P': (7, 7, 7), 'C': (1, 3, 5), 'grade': True, 'separated': True, 'exact': ['111223', '111232', '112123', '112132', '112213', '112231', '112321'], 'dead': [], 'greedy': '111223', 'greedy_finishes': True, 'augmented': ['111223', '111232', '112123', '112132', '112213', '112231', '112312', '112321'], 'paths': 12}
+flat {'P': (7, 7), 'C': (1, 3), 'grade': True, 'separated': True, 'exact': ['1122', '1221'], 'dead': [], 'greedy': '1122', 'greedy_finishes': True, 'augmented': ['1122', '1212', '1221'], 'paths': 7}
+one-hit-priority {'P': (5, 6, 7, 8), 'C': (1, 5, 5, 6), 'grade': False, 'separated': False, 'exact': ['11234134', '12134134', '12314134', '12341134'], 'dead': ['1123344', '1123434', '1213344', '1213434', '1231344', '1231434', '1233144', '1233414', '1233441', '1234134', '1234314', '1234341'], 'greedy': '1123344', 'greedy_finishes': False, 'augmented': ['11233414', '11233441', '11234134', '11234314', '11234341', '12133414', '12133441', '12134134', '12134314', '12134341', '12313414', '12313441', '12314134', '12314314', '12314341', '12331414', '12331441', '12334114', '12334141', '12334411', '12341134', '12341314', '12341341', '12343114', '12343141', '12343411'], 'paths': 22}
+PASS labelled examples, literal interpolation, relaxed tests and obstructions
+SINGLE {'accepted': 51621, 'by_level_arcs': 45, 'covers': 128021, 'empty': 26908, 'empty_last': 28336, 'extra_words': 9, 'graded': 66941, 'higher_pivot': 3825, 'inputs': 100314, 'long_form_arcs': 99, 'nonempty': 73406, 'outside': 4447, 'prefix_rejections': 15, 'prefix_visits': 215671, 'reduced': 54, 'rejected': 17338, 'short_arcs': 39, 'slack_visits': 176020, 'too_loose': 9, 'weaker': 2018, 'words': 64142}
+MULTIPLE {'accepted': 3115, 'by_level_arcs': 0, 'covers': 16170, 'cross_horizon': 3043, 'empty_last': 1602, 'extra_words': 0, 'graded': 3924, 'higher_pivot': 421, 'inputs': 5000, 'long_form_arcs': 4, 'multiple': 4078, 'nonempty': 5000, 'outside': 922, 'prefix_visits': 262578, 'reduced': 4, 'rejected': 963, 'short_arcs': 0, 'slack_visits': 259813, 'too_loose': 0, 'weaker': 154, 'words': 72965}
+EXACT [((1, 1, 3), (3, 4, 6))] ['1213', '1231'] ['1213']
+WIDE after 213 ['124', '142', '214', '241', '421'] of 6, full counts 12 11
+NO COMPARABILITY after 112 ['123', '132', '213', '231', '321'] of 6
+PREFIX 10 rows, 6 orders, raw ['12113', '12131', '12311'] literal ['12113'] stranded 123, bad 1231
+PIVOTS {'accepted': 288, 'by_level_arcs': 288, 'covers': 4464, 'cross_horizon': 288, 'extra_words': 720, 'graded': 96, 'inputs': 288, 'long_form_arcs': 720, 'multiple': 288, 'nonempty': 288, 'prefix_rejections': 1440, 'prefix_visits': 8712, 'reduced': 216, 'short_arcs': 288, 'slack_visits': 4032, 'too_loose': 288, 'weaker': 192, 'words': 288}
+PADDING 44 cases with k=3..24 and 13 infeasible many-level controls
+PASS complete path languages, exact singleton reduction and two-level obstruction
+PASS 22 tables match byte for byte

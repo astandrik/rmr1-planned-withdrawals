@@ -1,0 +1,3 @@
+source_no,source,sex,width,height,day_left,day_right,x_left,x_right,y100,y0,px_per_day,px_per_pp,x_day1000,y50,x_label_mid,max_err_x_px,max_err_y_px
+1,short-F.jpg,F,1525,996,580,1180,117.5,1360.5,98.5,881.5,2.07166667,7.83,987.6,490.0,739.0,0.8333,0.6
+2,short-M.jpg,M,1526,997,580,1280,117.5,1422.5,77.5,889.5,1.86428571,8.12,900.5,483.5,770.0,0.7143,0.8

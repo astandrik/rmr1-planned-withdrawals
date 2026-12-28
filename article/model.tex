@@ -1,0 +1,69 @@
+\page{One cohort, two ways of counting}\label{sec:model}
+An original cohort has $n$ records with integer exit dates $X_i\in[a,T]$.
+All ages $a,H,T$ are integers, with $a<H\le T$. Keep exactly $m>0$ records for the whole plot. Their complement of size $r=n-m$ is the proposed withdrawal set. We call this fixed choice a \emph{mask}. Apply the structural theorems at fixed $m$. For an unknown denominator take the union of the resulting attainable pairs. The path conclusions need not hold for a union.
+
+For example, take exits $1,2,2,3$, $a=0$, $H=4$ and $m\in\{2,3,4\}$. Require a hit of $[1/3,1/2]$ on days 1--2 and $Y_2\le2/5$. The retained tuples are $(1,2),(1,2,3),(2,2,3)$. With $s=0$ the separate minimal completed counts on days 1--3 would be $(0,2,2)$. No tuple realizes them together.
+
+Write $D_t$ for the number of original exits by age $t$ and $R_t$ for the number of retained exits by then. Both start at zero at $a-1$. The fixed-denominator model displays
+\[
+                 Y_t=1-R_t/m .
+\]
+This curve treats a later withdrawal as absent even at the origin. The ordinary product-limit estimator instead changes its risk set over time \cite{km}. Section~\ref{sec:floor} gives a separate bound common to both conventions.
+
+\topic{Completions}
+Let $L_i=X_i$ for retained records. A withdrawn record with $X_i\le H$ may take any integer $L_i\in[X_i,H+1]$, where $H+1$ stands for crossing the horizon. Keep $L_i=X_i$ for later exits. These are hypothetical endpoints. We allow a zero-day gain, unlimited ties, and no effect of postponement on the plot or the eligibility of another withdrawal. Retained exits can include humane endpoints.
+
+Define $Z_t=\#\{i:L_i\le t\}$ and $S_t=n-Z_t$. The two targets are
+\begin{equation}\label{eq:target}
+ s=S_H,\qquad W=\sum_{t=a}^{H-1}S_t
+   =\sum_{i=1}^n \{\min(L_i,H)-a\}.
+\end{equation}
+The mean is $W/n$. Exits on day $H$ contribute every day of area but do not count as surviving past $H$. This convention is essential to the common construction in Section~\ref{sec:universal}.
+
+\topic{Sharpness}
+For fixed inputs a pair is attainable if a single admissible history realizes it. A sharp upper or lower bound is attained by at least one such history. Our bounds contain no model for random assignment of the missing labels, independence of censoring, or the probability of a feasible history. They do not estimate a biological response to preventing collection.
+
+\subpage{Reading a curve without changing its membership}\label{sec:boxes}
+A horizontal fragment supplies an integer time window $[u,v]$ and a fraction band $[p,q]$. A \emph{hit} requires some integer $t\in[u,v]$ with $p\le Y_t\le q$. Thus
+\[
+        l=m-\lfloor mq\rfloor,\qquad h=m-\lceil mp\rceil
+\]
+are the minimum and maximum retained counts. Reject $l>h$. Use the intersection with $[0,m]$ if necessary. The times are existential inside each window, with no additional ordering constraints. Every observation uses the same underlying path.
+
+For a nondecreasing path, hitting $[l,h]$ is equivalent to $R_u\le h$, $R_v\ge l$, and no jump from below $l$ to above $h$ on $u<t\le v$. Necessity is immediate. For sufficiency, inspect the first point in the window with count at least $l$. A weaker bracketing rule uses only the endpoint constraints. A double exit from 0 to 2 can bracket the count 1 without displaying it. We distinguish horizontal fragments from windows intended only to enclose a crossing.
+
+\topic{Permitted steps}
+For the structural results the original dates through $H$ are fixed. Put $c_t=D_t-D_{t-1}$. Along with integer bands $A_t\le R_t\le \bar R_t$, impose
+\begin{equation}\label{eq:step}
+ R_{t-1}\le R_t\le B_t(R_{t-1}),\qquad x\le B_t(x)\le x+c_t ,
+\end{equation}
+where $B_t$ is integer-valued and nondecreasing for $0\le x\le m$. In the hit model take the minimum of $m$, $x+c_t$, and every applicable $h$ for which $u<t\le v$ and $x<l$. This ceiling is nondecreasing. At an occupied date it exceeds $x$ if $x<m$. We also treat general ceilings that can equal $x$ there. Equivalently the count cap $m$ can be imposed by the unary upper band, leaving $x+c_t$ as the capacity term in the ceiling. To work over all natural inputs, extend a capped ceiling by $B_t(x)=x$ above $m$.
+
+The suffix beyond $H$ may have uncertain dates. We require its extendibility to depend only on $R_H$. Let $K$ be the nonempty set of reachable terminal counts admitting a suffix. It need not be an interval. Rows in a date bucket are interchangeable for these tests. Rules coupling individual identities to later constraints need a larger state.
+
+A forward interval $[v,w]$ reaches $[v,B_t(w)]$ before intersecting today's band. Every old value can stay put, and $w$ reaches the rest. This is a test of forward feasibility, before suffix filtering.
+
+\subpage{Two masks attain every conditional envelope}\label{sec:two}
+Use only extendible prefixes. Their pointwise minimum $P$ and maximum $Q$ are feasible. Indeed, the transition and band constraints are preserved under pairwise minimum and maximum, and the resulting terminal value is one of the two original ones. The family is finite. Define
+\[
+          k=P_H=\min K,\quad C_t=\min(Q_t,k),\quad b=D_H-k.
+\]
+If $R$ is feasible, $R\wedge k$ is feasible through $H$. Lower bands never exceed $k$ because $P$ ends at $k$. At the first clipping only an incoming increment shrinks, and thereafter a flat path is allowed. A suffix exists at $k$.
+
+\begin{theorem}[Joint envelopes]\label{th:bounds}
+All integer $s$ with $\sbot=n-D_H\le s\le\stopv=n-k$ occur. For any one of them and all $a\le t<H$,
+\begin{equation}\label{eq:envelope}
+ \max\{n-D_t,\ s+\plus{k-Q_t}\}\ \le\ S_t\ \le\ n-P_t .
+\end{equation}
+Each side is attained simultaneously over $t$. The lower mask $C$ and upper mask $P$ can be fixed independently of both $s$ and any nonnegative weights on days.
+\end{theorem}
+\begin{proof}
+With $\Delta$ denoting first differences, an integer completed path is feasible for $R$ exactly when $Z_{a-1}=0$ and
+\begin{equation}\label{eq:completion}
+     \Delta R_t\le\Delta Z_t,\qquad Z_t\le D_t \quad(a\le t\le H).
+\end{equation}
+Indeed $Z_t-R_t$ counts requests to finish omitted records. At each date serve these from unused omissions available by that date. The cumulative capacity $D_t-R_t$ suffices, including simultaneous releases. Leave unused omissions past $H$.
+
+Clipping $R$ to $k$ only decreases its increments, so it preserves \emph{every} admissible $Z$. Restrict henceforth to masks ending at $k$, whose extremes are $P,C$. Put $e=n-k-s$. Exactly $e$ of the $b$ omissions through $H$ finish by $H$. Any $0\le e\le b$ works. At $t<H$ the fewest exits are $P_t$, by placing all $e$ finishes at $H$. The most are $\min(D_t,C_t+e)$, attained by completing the first $e$ omissions on their dates under $C$. Subtract from $n$.
+\end{proof}
+The lower total is convex in $s$, with integer breakpoints. The upper total is constant. Their graphs bound the exact planar convex hull by linear interpolation between successive integer counts. Integer membership requires more.

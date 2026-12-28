@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paperwidth=7.75in,paperheight=10.85in,textwidth=5.5in,top=.90in,bottom=.90in,headheight=16pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{sea}{HTML}{006864}
+\definecolor{slate}{HTML}{475E70}
+\definecolor{soft}{HTML}{EDF4F4}
+\newcommand{\worktitle}{How many late-life days can planned withdrawals hide? Joint bounds for lifespan and survival in the RMR1 mouse study}
+\newcommand{\rev}{E}
+\newcommand{\compcond}{\hyperlink{guard.unit}{\textup{(L)}}}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdfauthor={Anton Standrik},pdftitle={\worktitle},pdfsubject={Discrete partial identification with unknown withdrawal labels}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Lifespan and planned withdrawals in RMR1}
+\fancyhead[R]{\small\sffamily\color{slate}Preprint \rev\enspace\textbullet\enspace 28 Dec 2026}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\setlength{\emergencystretch}{1.15em}
+\setlength{\parindent}{1.12em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\capnamefigure}{Figure}
+\newcommand{\capnametable}{Table}
+\newcommand{\capblock}[2]{\refstepcounter{#1}\par\nobreak\smallskip
+ {\raggedright\small\noindent{\sffamily\bfseries\color{sea}\csname capname#1\endcsname~\csname the#1\endcsname.}\enspace #2\par}\nobreak\smallskip}
+\newcommand{\pic}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figs/#1.pdf}\par\capblock{figure}{#2}\label{#3}\end{figure}}
+\newcommand{\tab}[2]{\capblock{table}{#1}\label{#2}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{hitresult}{Theorem}
+\renewcommand{\thehitresult}{8A}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\page}[1]{\section{#1}}
+\newcommand{\subpage}[1]{\subsection{#1}}
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\plus}[1]{(#1)_+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\textsf{#1}}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\Zset}{\mathcal Z}
+\newcommand{\Tset}{\mathcal T}
+\newcommand{\sbot}{s_{\min}}
+\newcommand{\stopv}{s_{\max}}
+\newcommand{\Study}{\textsc{rmr1}}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{sea}SURVIVAL ANALYSIS\enspace / \enspace PARTIAL IDENTIFICATION}\par\vspace{12pt}
+{\raggedright\fontsize{19.2}{22.5}\selectfont\bfseries\color{ink}
+How many late-life days can planned withdrawals hide?\par}
+\vspace{5pt}
+{\raggedright\fontsize{13.6}{16.3}\selectfont\color{slate}
+Joint bounds for lifespan and survival in the RMR1 mouse study\par}
+\vspace{12pt}
+\noindent\textbf{Anton Standrik}\hfill
+\href{https://orcid.org/0009-0004-3091-4951}{\small ORCID 0009-0004-3091-4951}\par
+\begin{abstract}
+\noindent
+A mouse longevity study reports excluding planned tissue collections from its survival denominator. Its registry gives exit dates without usable causes. Which combinations of days lived and landmark survival can both records support?
+
+For a fixed denominator, one subset must explain all selected readings. With fixed dates and the specified count constraints, a single ordered list of daily profiles represents every feasible integer total below maximal survival, across all compatible survivor counts. We give a polynomial test for including maximal survival, where gaps arise. Under a comparability condition, one extra precedence beyond the basic slack tests suffices to describe every successful order for exact-count readings. This bound is sharp. A two-count band can invalidate this description.
+
+In two groups of 50 female RMR1 mice, the unpostponed registry contrast over ages 580 to 1,000 is 99.68 days. Allowing disputed dates and up to 12 withdrawals per arm without timing minima gives a lower bound of 9.80 days. Four control readings chosen after inspection raise it to 46.44 days, attained with retrospective exclusion. The first two already conflict with ordinary product-limit survival on those 50 controls. The primary male rapamycin reading also fails a necessary test. The bounds describe conditional histories of these cohorts and have no causal interpretation.
+\end{abstract}
+\smallskip
+\noindent{\small\color{slate}\textbf{Keywords}\enspace restricted mean survival, partial identification, discrete paths, scheduled withdrawals, rapamycin, competing risks.\par}
+\medskip
+\topic{Reading guide}
+\noindent{\small For the data and the four-reading certificate, see Sections~\ref{sec:sample}--\ref{sec:witness}. The common choice is Theorem~\ref{th:joint}. For exact-count readings see Theorem~\ref{th:hits}. Appendix~\ref{sec:orders} treats changes of order.\par}
+\medskip
+\noindent{\small\color{slate}alphaXiv AI Track. For AI use and verification see Section~\ref{sec:audit}. Software 1.0.0 and supporting materials \doi{10.5281/zenodo.25727137}.}\par
+
+\clearpage
+\page{What can be learned from the drawing?}\label{sec:intro}
+A survival graph may remove selected animals from its starting count. A registry can retain the same animals and record their last day. The two summaries then answer different questions. In particular, integrating the published percentage need not recover mean time lived by the original cohort.
+
+In the LEV Foundation's Robust Mouse Rejuvenation study 1 (RMR1), the design calls for tissue collections tied to survival within each arm \cite{design}. The organizers reported excluding sacrificed animals from the denominators, with some adjustments to starting sizes \cite{oct}. The public database snapshot we use has dates but no populated cause fields of the kinds examined here \cite{repo}. The data linkage is a hypothesis to test.
+
+We ask what the original cohort's average time could have been had planned withdrawals been avoided, leaving all other exit dates unchanged. A withdrawn animal can finish on the registered day or any later day. The label assignment must explain the whole set of readings. Figure~\ref{fig:comparison} shows how much this requirement matters.
+
+The organizers report a female advantage for rapamycin \cite{discussion}. We ask how much can be certified under missing labels and whether individually plausible endpoints can arise together.
+
+Two control readings by days 687 and 813 require survival at most 84\% and 52\%. An ordinary product-limit curve on the proposed roster cannot fall below 86\% and 54\% by those days (Section~\ref{sec:floor}). This conflict concerns the joint assumptions on dates, roster, reading and estimator. It does not identify which assumption failed.
+
+An ordered choice lets a reader vary a total one animal-day at a time without making the number alive rise on some days and fall on others. At fixed total, several survivor counts can use the same earlier profile. The four-reading bound and failure of full selection in the female data have separate direct proofs. Priority handles cases left open by simpler tests.
+
+\begin{figure}[!htb]\centering\includegraphics[width=.92\linewidth]{figs/comparison.pdf}\par
+\capblock{figure}{\textbf{The lower limit depends on both the readings and the timing model.}
+Bounds on the female contrast in calendar L, with 50 records per arm. Blue circles allow up to 12 withdrawals with no rank rule. Orange squares impose all 12 rank minima and allow delay. Sparse and primary readings use the same female image. \emph{All readings} combines A, B and the sparse constraints. The ranges omit sampling uncertainty.}\label{fig:comparison}\end{figure}
+
+
+\input{model}
+\input{paths}
+\input{algorithm}
+\input{study}
+\input{results}
+\input{discussion}
+\input{orders}
+\input{data}
+\input{bibliography}
+\end{document}

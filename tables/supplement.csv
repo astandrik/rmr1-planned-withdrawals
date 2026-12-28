@@ -1,0 +1,7 @@
+policy,panel,low,high,s_low,s_high
+loss,F1,10740,13101,2,14
+loss,F2,15423,16993,15,27
+after,F1,10740,13101,2,14
+after,F2,15424,16993,15,27
+noGrip,F1,10740,13101,2,14
+noGrip,F2,14923,17049,14,27

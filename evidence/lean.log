@@ -1,0 +1,902 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+<Lean SDK>
+Exchange.lean ddba6129ce96e973f60fa63988085610f8a431c08980c5846e70af12aaec701e
+Bridge.lean a82b6a12cfe81cf889defd12d7deb2df3fee630a3c1681be15c604b218da9c98
+Envelope.lean 8caae4f060c588a61cad894d418336b8ae02f2e9f3ca149fb31e1c44f9f21d8f
+Components.lean 6123248efaa32c88cd70432dc71f02c124e9197e026767d61eedea3d3e49f8b6
+Certificate.lean 51541b2f7b4d8526fc4d5785fe435826275271f27bb34699665c1535de303e71
+Priority.lean eb5ecebaa53afbdbe3858fab78d7d0360218ba400a7a68306b234480279c754a
+FirstSmaller.lean 4fe889b76c3be9c93875dec328aab880b2c467a22a4e4368562cffbd49d39975
+Singleton.lean 54f3ff2f6feed6d97f9e5358507a660b306174a8cd4ce6d58af9b514c140a4f7
+LastArrow.lean ae28dd2d362d6f18913a58a2a34511704554cdf836881f8a8910f9ac546a0457
+Hits.lean 8b7974c9687b95f3bf6b682a57671cc3184cd00b0279b771d6f01a7253bac219
+Fixed.lean 92bb26a7373f80da28405771322e0bf9b3066bb7237eb2885fba29e8f7723f23
+Orders.lean eef9f031e98e4aeb665e9b86caf576abdf2536fac3ff65e436dc335c6e08a638
+Swap.lean 4a3060f4015df9b023179d3cbc119eb89ac66a3eb7f42ec1f84a4749e0e105bd
+Normalize.lean 3702d8d20754bf9ab8ce062460ce315b64bf759c61d54f5a56dc844117cf2112
+Slack.lean e25ac14e15c3256402c61663ac8c779b541c68abf1b977a9c0e6899998f8e936
+Decision.lean b8191c25cab03b34ac8eba6afbafc07029ed7ac29f0eac543330b652a7928798
+Flat.lean 3d9325ec831aa9e4a8b78189f190aa6f967dbd85dd397a5f2f62eaa858aaed0e
+OneEdge.lean 1e774b9ffe5da98dc0238369c0f14354223925cd6cc60f61dcc39e6f20a29fac
+Sharp.lean d0f129aa166a16919ba74a8a00b0618dc0a0b238700ec7219da244b4e1c25124
+SharpFamily.lean 66fd414b9fffe5dcac6b63384fcaf81570cf28e6a451e4d395eeab5ef3f1f4a9
+Contracts.lean 7ccbb0f1e5fb7fc94a524cf3f00f8ae571ea8ebd9211594d929ca0d8e8840b57
+'Exchange.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.toEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.seek' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.findRise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.walkUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.coordinateFixed' depends on axioms: [propext]
+'Bridge.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.singleMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.liftResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.daily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.noHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Components.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Components.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Components.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.monotone' does not depend on any axioms
+'Certificate.totals' does not depend on any axioms
+'Certificate.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.noRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Priority.validShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.earliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.higherLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.pinpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.passing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstSmaller.allShifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.noSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.noInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.pivotUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.noHigherUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.pivotBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.baseShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.slackNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.localNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.skipForces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.localEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singleton.localIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.latest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.lastExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.triggerAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.rankBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.localToOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.orderToLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastArrow.exactOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hits.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hits.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hits.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hits.anyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hits.shiftedOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.reverse' does not depend on any axioms
+'Fixed.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.sameEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.fixedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.compiledGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.cleanIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.readyAfter' does not depend on any axioms
+'Orders.readyBefore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.higherStillEnabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.blockedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.belowFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.existsMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.tailCut' does not depend on any axioms
+'Orders.appear' depends on axioms: [propext]
+'Orders.firstLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.liftLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.persistPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.cutMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.forcedRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.afterCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.atRightmostBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.noNewAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.lowerReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.lastDeparture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.liftInsert' does not depend on any axioms
+'Orders.greedySuccess' does not depend on any axioms
+'Orders.uniqueGreedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.toGreedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.insertionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.countBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.invBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.swapToGreedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.adjacentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.greedyIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.weakAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.weakMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.bringWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.chooseWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.exactToWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.eventEq' depends on axioms: [propext, Classical.choice]
+'Orders.stateStep' depends on axioms: [propext, Classical.choice]
+'Orders.prefixTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.bestAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.pendingWord' depends on axioms: [propext]
+'Orders.pendingAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.nextIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.fromRelaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.orderExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.rowsOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.instanceOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.rootOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.checkIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.flatGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.mustLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.singleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneEdge.oneGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.checkIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.betweenEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.noMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpFamily.everyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.join : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace},
+  Exchange.Fits b d p → Exchange.Fits b d q → Exchange.Fits b d fun i => max (p i) (q i)
+@Exchange.toEnd : ∀ {b : Exchange.Rules} {d : Nat} {p : Exchange.Trace},
+  Exchange.Fits b d p → ∀ (i j : Nat), i ≤ j → p i ≤ p j
+@Exchange.clipped : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace},
+  Exchange.Fits b d p → Exchange.Fits b d q → Exchange.Fits b d fun i => min (q i) (p d)
+@Exchange.seek : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace},
+  Exchange.Fits b d p →
+    Exchange.Fits b d q →
+      Exchange.under p q →
+        ∀ (j : Nat),
+          j < d →
+            p j < q j →
+              p j < p (j + 1) →
+                ∃ i, i + 1 < d ∧ p (i + 1) < q (i + 1) ∧ p (i + 1) < p (i + 2) ∧ p (i + 1) < b.gate (i + 1) (p i)
+@Exchange.findRise : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace},
+  Exchange.Fits b d p →
+    Exchange.Fits b d q → Exchange.under p q → p ≠ q → p d = q d → ∃ j, j < d ∧ p j < q j ∧ p j < p (j + 1)
+@Exchange.up : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace},
+  Exchange.Fits b d p →
+    Exchange.Fits b d q →
+      Exchange.under p q →
+        p ≠ q →
+          p d = q d →
+            ∃ j,
+              0 < j ∧ j < d ∧ p j < q j ∧ Exchange.Fits b d (Exchange.raise p j) ∧ Exchange.under (Exchange.raise p j) q
+@Exchange.decreases : ∀ {p q : Exchange.Trace} (i : Nat),
+  p i < q i → ∀ (n : Nat), (Exchange.diff (Exchange.raise p i) q n + if i < n then 1 else 0) = Exchange.diff p q n
+@Exchange.walkUp : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace} (frozen : Nat → Prop) (k : Nat),
+  Exchange.Fits b d p →
+    Exchange.Fits b d q →
+      p d = k →
+        q d = k →
+          Exchange.under p q → (∀ (i : Nat), frozen i → p i = q i) → Exchange.Link (Exchange.Move b d k frozen) p q
+@Exchange.walk : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace} (frozen : Nat → Prop) (k : Nat),
+  Exchange.Fits b d p →
+    Exchange.Fits b d q →
+      p d = k → q d = k → (∀ (i : Nat), frozen i → p i = q i) → Exchange.Link (Exchange.Move b d k frozen) p q
+@Exchange.coordinateFixed : ∀ {b : Exchange.Rules} {d : Nat} {p q : Exchange.Trace} (frozen : Nat → Prop) (k : Nat),
+  Exchange.Link (Exchange.Move b d k frozen) p q → ∀ (i : Nat), frozen i → p i = q i
+@Bridge.flat : ∀ {H e : Nat} {R D : Exchange.Trace},
+  0 < H → Bridge.Capacity H D R → R H + e ≤ D H → Bridge.Residual H e D R (Bridge.parked H e)
+@Bridge.equivalence : ∀ {H e : Nat} {R D u : Exchange.Trace},
+  Bridge.Capacity H D R → (Bridge.Residual H e D R u ↔ Exchange.Fits (Bridge.free D R) H u ∧ u H = e)
+@Bridge.fiber : ∀ {H e : Nat} {R D u v : Exchange.Trace},
+  Bridge.Capacity H D R →
+    ∀ {G : Exchange.Trace → Prop},
+      (∀ (w : Exchange.Trace), Bridge.Residual H e D R w → G (Bridge.plus R w)) →
+        Bridge.Residual H e D R u →
+          Bridge.Residual H e D R v → Exchange.Link (Bridge.Edge H G) (Bridge.plus R u) (Bridge.plus R v)
+@Bridge.singleMove : ∀ {H e d : Nat} {R D a : Exchange.Trace},
+  0 < H →
+    Bridge.Clock H d a →
+      0 < e →
+        Bridge.Capacity H D R →
+          R H + e ≤ D H →
+            ∀ (j : Nat), 0 < j → (∀ (i : Nat), j ≤ a i → R i < D i) → Bridge.Residual H e D R (Bridge.one H e a j)
+@Bridge.crossing : ∀ {H e d : Nat} {D a p q : Exchange.Trace},
+  0 < H →
+    Bridge.Clock H d a →
+      0 < e →
+        Bridge.Capacity H D (Bridge.stretch a p) →
+          Bridge.Capacity H D (Bridge.stretch a q) →
+            Bridge.stretch a p H + e ≤ D H →
+              ∀ (j : Nat),
+                0 < j →
+                  j < d →
+                    q = Exchange.raise p j →
+                      ∃ u v,
+                        Bridge.Residual H e D (Bridge.stretch a p) u ∧
+                          Bridge.Residual H e D (Bridge.stretch a q) v ∧
+                            Bridge.plus (Bridge.stretch a p) u = Bridge.plus (Bridge.stretch a q) v
+@Bridge.across : ∀ {H e k d : Nat} {D a p q : Exchange.Trace} {b : Exchange.Rules},
+  0 < H →
+    Bridge.Clock H d a →
+      0 < e →
+        (∀ (p : Exchange.Trace), Exchange.Fits b d p → p d = k → Bridge.Capacity H D (Bridge.stretch a p)) →
+          k + e ≤ D H →
+            Exchange.Link (Exchange.Move b d k fun x => False) p q →
+              Exchange.Link (Bridge.Edge H (Bridge.Admissible b d H k e D a))
+                (Bridge.plus (Bridge.stretch a p) (Bridge.parked H e))
+                (Bridge.plus (Bridge.stretch a q) (Bridge.parked H e))
+@Bridge.connected : ∀ {H e k d : Nat} {D a : Exchange.Trace} {b : Exchange.Rules},
+  0 < H →
+    Bridge.Clock H d a →
+      0 < e →
+        (∀ (p : Exchange.Trace), Exchange.Fits b d p → p d = k → Bridge.Capacity H D (Bridge.stretch a p)) →
+          k + e ≤ D H →
+            ∀ (x y : Exchange.Trace),
+              Bridge.Admissible b d H k e D a x →
+                Bridge.Admissible b d H k e D a y → Exchange.Link (Bridge.Edge H (Bridge.Admissible b d H k e D a)) x y
+@Envelope.liftResidual : ∀ {H k d e : Nat} {p a D v : Exchange.Trace} {b : Exchange.Rules},
+  Bridge.Clock H d a →
+    Exchange.Fits b d p →
+      ∀ {f : Nat},
+        k ≤ p d →
+          p d + e = k + f →
+            Bridge.Residual H e D (Bridge.stretch a p) v →
+              Bridge.Residual H f D (Bridge.stretch a fun i => min (p i) k) fun t => v t + (p (a t) - k)
+@Envelope.reduce : ∀ {H k d e : Nat} {p a D : Exchange.Trace} {b : Exchange.Rules} (K : Nat → Prop),
+  Bridge.Clock H d a →
+    Exchange.Fits b d p →
+      p d = k →
+        K k →
+          (∀ (q : Exchange.Trace), Exchange.Fits b d q → K (q d) → k ≤ q d) →
+            ∀ (z : Exchange.Trace), Envelope.All b d H (k + e) D a K z ↔ Bridge.Admissible b d H k e D a z
+@Envelope.attains : ∀ {H e : Nat} {D R : Exchange.Trace},
+  0 < H →
+    D 0 = 0 →
+      Bridge.Capacity H D R →
+        R H + e ≤ D H →
+          (∃ u, Bridge.Residual H e D R u ∧ Envelope.few H e R = Bridge.plus R u) ∧
+            ∃ u, Bridge.Residual H e D R u ∧ Envelope.many D R e = Bridge.plus R u
+@Envelope.bounded : ∀ {H e : Nat} {D R v : Exchange.Trace},
+  Bridge.Residual H e D R v →
+    ∀ (i : Nat), Envelope.few H e R i ≤ Bridge.plus R v i ∧ Bridge.plus R v i ≤ Envelope.many D R e i
+@Envelope.endpoints : ∀ {H k d e : Nat} {p q a D : Exchange.Trace} {b : Exchange.Rules},
+  0 < H →
+    D 0 = 0 →
+      Bridge.Clock H d a →
+        (∀ (r : Exchange.Trace), Exchange.Fits b d r → r d = k → Bridge.Capacity H D (Bridge.stretch a r)) →
+          k + e ≤ D H →
+            Exchange.Fits b d p →
+              Exchange.Fits b d q →
+                p d = k →
+                  q d = k →
+                    (∀ (r : Exchange.Trace), Exchange.Fits b d r → r d = k → Exchange.under p r ∧ Exchange.under r q) →
+                      Bridge.Admissible b d H k e D a (Envelope.few H e (Bridge.stretch a p)) ∧
+                        Bridge.Admissible b d H k e D a (Envelope.many D (Bridge.stretch a q) e) ∧
+                          ∀ (z : Exchange.Trace),
+                            Bridge.Admissible b d H k e D a z →
+                              ∀ (i : Nat),
+                                Envelope.few H e (Bridge.stretch a p) i ≤ z i ∧
+                                  z i ≤ Envelope.many D (Bridge.stretch a q) e i
+@Envelope.interpolation : ∀ {H : Nat} {G : Exchange.Trace → Prop} {x y : Exchange.Trace},
+  Exchange.Link (Bridge.Edge H G) x y →
+    ∀ (cost : Exchange.Trace → Nat),
+      (∀ (u v : Exchange.Trace), Bridge.Edge H G u v → cost u ≤ cost v + 1 ∧ cost v ≤ cost u + 1) →
+        ∀ (t : Nat), cost x < t → t ≤ cost y → ∃ z, G z ∧ cost z = t
+Envelope.daily : ∀ (n j : Nat) (z : Exchange.Trace) (h : Nat),
+  Envelope.area n (Exchange.raise z j) h ≤ Envelope.area n z h ∧
+    Envelope.area n z h ≤ Envelope.area n (Exchange.raise z j) h + if j < h then 1 else 0
+@Envelope.noHoles : ∀ {H k d e : Nat} {p a D : Exchange.Trace} {b : Exchange.Rules} (K : Nat → Prop),
+  0 < H →
+    Bridge.Clock H d a →
+      0 < e →
+        (∀ (r : Exchange.Trace), Exchange.Fits b d r → r d = k → Bridge.Capacity H D (Bridge.stretch a r)) →
+          k + e ≤ D H →
+            Exchange.Fits b d p →
+              p d = k →
+                K k →
+                  (∀ (q : Exchange.Trace), Exchange.Fits b d q → K (q d) → k ≤ q d) →
+                    ∀ (x y : Exchange.Trace),
+                      Envelope.All b d H (k + e) D a K x →
+                        Envelope.All b d H (k + e) D a K y →
+                          ∀ (n t : Nat),
+                            Envelope.area n x H ≤ t →
+                              t ≤ Envelope.area n y H →
+                                ∃ z, Envelope.All b d H (k + e) D a K z ∧ Envelope.area n z H = t
+Components.cost : ∀ (w p : Exchange.Trace) (j n : Nat),
+  Components.dist w p (Exchange.raise p j) n = if j < n then w j else 0
+Components.obstruction : ∀ (w p q : Exchange.Trace) (j d : Nat), j < d → p j ≠ q j → w j ≤ Components.dist w p q d
+@Components.partition : ∀ {p q w : Exchange.Trace} {d k t : Nat} {b : Exchange.Rules},
+  Exchange.Fits b d p →
+    Exchange.Fits b d q →
+      p d = k → q d = k → (Exchange.Link (Components.close b d k t w) p q ↔ ∀ (i : Nat), i < d → w i > t → p i = q i)
+Certificate.bound : ∀ (o : Certificate.Profile), Certificate.Ledger o → ∀ (x : Nat), o x ≤ Certificate.limit x
+@Certificate.merge : ∀ {a b c d k : Nat}, a ≤ c + k → b ≤ d + k → min a b ≤ min c d + k
+Certificate.sharp : Certificate.Ledger Certificate.limit
+Certificate.monotone : ∀ (f g : Certificate.Profile),
+  (∀ (i : Nat), f i ≤ g i) → ∀ (l : List (Nat × Nat)), Certificate.integral f l ≤ Certificate.integral g l
+Certificate.totals : Certificate.integral (fun r => 50 - r) Certificate.calendar = 10740 ∧
+  Certificate.integral Certificate.limit Certificate.calendar = 2361
+Certificate.certificate : ∀ (o : Certificate.Profile),
+  Certificate.Ledger o →
+    ∀ (ctrl treated backup : Nat),
+      ctrl ≤ Certificate.integral (fun r => 50 - r) Certificate.calendar + Certificate.integral o Certificate.calendar →
+        15423 ≤ treated → 13901 ≤ backup → ctrl ≤ 13101 ∧ ctrl + 2322 ≤ treated ∧ ctrl + 800 ≤ backup
+@Priority.monotone : ∀ {s : Priority.System} {d : Nat} {p : Priority.Row},
+  Priority.Valid s d p → ∀ (i j : Nat), i ≤ j → j ≤ d → p i ≤ p j
+@Priority.reach : ∀ {s : Priority.System} {d n h : Nat} {v : Nat → Priority.Row},
+  Priority.History s d n h v →
+    ∀ (i m w : Nat), i ≤ d → m ≤ n → v 0 i < w → w ≤ v m i → ∃ t, t < m ∧ v t i + 1 = w ∧ v (t + 1) i = w
+@Priority.noRepeat : ∀ {s : Priority.System} {d n h : Nat} {v : Nat → Priority.Row},
+  Priority.History s d n h v →
+    ∀ (i t u : Nat),
+      i < d →
+        t < u →
+          u < n → v u i < v (u + 1) i → h < v (u + 1) i → (∀ (j : Nat), i ≤ j → j < d → v 0 j < v (t + 1) j) → False
+@Priority.internal : ∀ {s : Priority.System} {d n h : Nat} {v : Nat → Priority.Row},
+  Priority.History s d n h v →
+    ∀ (i : Nat), i + 1 < d → v 0 i < v n i → h ≤ v n i → v n (i + 1) - 1 ≤ s.gate (i + 1) (v n i - 1)
+@Priority.validShift : ∀ {s : Priority.System} {d n h : Nat} {v : Nat → Priority.Row},
+  Priority.History s d n h v →
+    ∀ (b : Nat),
+      0 < b →
+        b < d →
+          v 0 d = v n d →
+            h ≤ v n b →
+              v n (b - 1) < v n b →
+                (∀ (i : Nat), b ≤ i → i < d → v 0 i < v n i) →
+                  Priority.Valid s d (Priority.shift d b (v n)) ∧ Priority.shift d b (v n) d = v n d
+FirstSmaller.earliest : ∀ (P : Nat → Prop) (lo hi : Nat),
+  lo ≤ hi → P hi → ∃ j, lo ≤ j ∧ j ≤ hi ∧ P j ∧ ∀ (i : Nat), lo ≤ i → i < j → ¬P i
+@FirstSmaller.change : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (t i : Nat),
+      t < a.count →
+        a.x (t + 1) i = a.x t i ∨ a.dest t ≤ i ∧ i < a.src t ∧ a.x t i + 1 = a.rank t ∧ a.x (t + 1) i = a.rank t
+@FirstSmaller.nondecreasing : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a → ∀ (t u i : Nat), t ≤ u → u ≤ a.count → a.x t i ≤ a.x u i
+@FirstSmaller.higherLong : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (i j : Nat), i < j → j < a.count → a.rank j < a.rank i → FirstSmaller.Guard a j → FirstSmaller.Long a i
+@FirstSmaller.raised : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (i : Nat), i < a.count → FirstSmaller.Long a i → ∀ (p : Nat), a.dest i ≤ p → p < a.d → a.x 0 p < a.x (i + 1) p
+@FirstSmaller.blocked : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (t j : Nat),
+      t ≤ j →
+        j < a.count →
+          a.rank j < a.rank t →
+            (∀ (i : Nat), t ≤ i → i < j → ¬a.rank i < a.rank t) →
+              FirstSmaller.Guard a j ∧ ∃ p, a.src j ≤ p ∧ p < a.d ∧ a.x t p = a.x 0 p
+@FirstSmaller.pinpoint : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (t j : Nat),
+      t ≤ j →
+        j < a.count →
+          a.rank j < a.rank t →
+            (∀ (i : Nat), t ≤ i → i < j → ¬a.rank i < a.rank t) →
+              ∀ (p : Nat), a.src j ≤ p → p < a.d → a.x t p = a.x 0 p → a.rank t = a.x 0 p + 1
+@FirstSmaller.passing : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (t n : Nat), t < n → n < a.count → a.rank n < a.rank t → ∃ p, p < a.d ∧ a.x t p = a.x 0 p ∧ a.rank t = a.x 0 p + 1
+@FirstSmaller.history : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a → ∀ (n : Nat), n < a.count → FirstSmaller.Guard a n → Priority.History a.law a.d n (a.rank n) a.x
+@FirstSmaller.allShifts : ∀ {a : FirstSmaller.Schedule},
+  FirstSmaller.Run a →
+    ∀ (n : Nat),
+      n < a.count →
+        FirstSmaller.Guard a n →
+          Priority.Valid a.law a.d (Priority.shift a.d (a.src n) (a.x n)) ∧
+            Priority.shift a.d (a.src n) (a.x n) a.d = a.x n a.d
+@Singleton.step : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ (t i : Nat),
+      t < a.count →
+        a.x (t + 1) i = a.x t i ∨ a.dest t ≤ i ∧ i < a.src t ∧ a.x t i + 1 = a.rank t ∧ a.x (t + 1) i = a.rank t
+@Singleton.grows : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → ∀ (t n i : Nat), t ≤ n → n ≤ a.count → a.x t i ≤ a.x n i
+@Singleton.terminal : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → ∀ (n : Nat), n ≤ a.count → a.x n a.d = a.x 0 a.d
+@Singleton.cross : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ (n i l : Nat), n ≤ a.count → a.x 0 i < l → l ≤ a.x n i → ∃ t, t < n ∧ a.dest t ≤ i ∧ i < a.src t ∧ a.rank t = l
+@Singleton.noSkip : ∀ {a : FirstSmaller.Schedule} {tests : Singleton.Demand} {v : Priority.Row},
+  Singleton.Good a tests v → ∀ (u b l i : Nat), b ≤ a.d → tests u b l → u < i → i ≤ b → v (i - 1) < l → v i ≤ l
+@Singleton.paste : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ {x y : Priority.Row},
+      Singleton.Good a tests x →
+        Singleton.Good a tests y →
+          ∀ (p : Nat),
+            0 < p → p ≤ a.d → 0 < c p → x (p - 1) + 1 = y p → Singleton.Good a tests fun i => if i < p then x i else y i
+@Singleton.noInterior : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → ∀ (t p : Nat), t < a.count → a.dest t < p → p < a.src t → c p = 0
+@Singleton.occupied : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → ∀ (t : Nat), t < a.count → 0 < c (a.dest t) ∧ 0 < c (a.src t)
+@Singleton.pivotUnique : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → ∀ {l i j : Nat}, Singleton.Pivot a tests l i → Singleton.Pivot a tests l j → i = j
+@Singleton.noHigherUnit : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ (n t : Nat), n < a.count → FirstSmaller.Guard a n → t < n → a.src t = a.dest t + 1 → a.rank t ≤ a.rank n
+@Singleton.pivotBound : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    Singleton.Augmented a →
+      ∀ (n l j : Nat),
+        n < a.count →
+          FirstSmaller.Guard a n → Singleton.Pivot a tests l j → l ≤ a.x n j → l ≤ a.rank n ∧ a.x n j ≤ a.rank n
+@Singleton.sandwich : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    Singleton.Augmented a →
+      ∀ (n : Nat),
+        n < a.count →
+          FirstSmaller.Guard a n →
+            ∀ (i : Nat),
+              i ≤ a.d →
+                a.x 0 i ≤ Priority.shift a.d (a.src n) (a.x n) i ∧ Priority.shift a.d (a.src n) (a.x n) i ≤ a.x n i
+@Singleton.baseShift : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    Singleton.Augmented a →
+      ∀ (n : Nat),
+        n < a.count → FirstSmaller.Guard a n → Priority.Valid a.law a.d (Priority.shift a.d (a.src n) (a.x n))
+@Singleton.slackNeeded : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → Singleton.Actual a tests → Singleton.Augmented a
+@Singleton.localNeeded : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → Singleton.Actual a tests → Singleton.Local a tests
+@Singleton.skipForces : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    Singleton.Augmented a →
+      ∀ (n u v l i : Nat),
+        n < a.count →
+          FirstSmaller.Guard a n →
+            tests u v l →
+              u ≤ i →
+                i + 1 ≤ v →
+                  Priority.shift a.d (a.src n) (a.x n) i < l →
+                    l < Priority.shift a.d (a.src n) (a.x n) (i + 1) →
+                      l = a.rank n ∧ Singleton.Pivot a tests l i ∧ a.src n ≤ i ∧ l + 2 ≤ a.x n (i + 1)
+@Singleton.localEnough : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → Singleton.Augmented a → Singleton.Local a tests → Singleton.Actual a tests
+@Singleton.localIff : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → (Singleton.Actual a tests ↔ Singleton.Augmented a ∧ Singleton.Local a tests)
+LastArrow.latest : ∀ (P : Nat → Prop) (n : Nat),
+  (∃ i, i < n ∧ P i) → ∃ j, j < n ∧ P j ∧ ∀ (i : Nat), i < n → P i → i ≤ j
+@LastArrow.lastExists : ∀ {a : FirstSmaller.Schedule} (l j n : Nat),
+  LastArrow.Candidate a l j n → ∃ e, LastArrow.FinalGuard a l j e ∧ n ≤ e
+@LastArrow.triggerAt : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ (l j n : Nat),
+      Singleton.Pivot a tests l j → n ≤ a.count → l + 2 ≤ a.x n (j + 1) → ∃ f, LastArrow.Trigger a l j f ∧ f < n
+@LastArrow.unique : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ {l e f q t : Nat}, LastArrow.Arrow a tests l e f → LastArrow.Arrow a tests l q t → e = q ∧ f = t
+@LastArrow.rankBounds : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests →
+    ∀ {l e f : Nat}, LastArrow.Arrow a tests l e f → 0 < l ∧ l + 2 ≤ a.x 0 a.d ∧ a.rank e = l ∧ a.rank f = l + 2
+@LastArrow.localToOrder : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → Singleton.Local a tests → LastArrow.Ordered a tests
+@LastArrow.orderToLocal : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → LastArrow.Ordered a tests → Singleton.Local a tests
+@LastArrow.exactOrders : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {tests : Singleton.Demand},
+  Singleton.Walk a c tests → (Singleton.Actual a tests ↔ Singleton.Augmented a ∧ LastArrow.Ordered a tests)
+@Hits.unpack : ∀ {t : Hits.Test} {d : Nat} {x : Priority.Row} {s : Priority.System},
+  Priority.Valid (Hits.insert s t) d x → t.hi ≤ d → Priority.Valid s d x ∧ Singleton.Hit x t.lo t.hi t.level
+@Hits.pack : ∀ {t : Hits.Test} {d : Nat} {x : Priority.Row} {s : Priority.System},
+  Priority.Valid s d x → t.hi ≤ d → Singleton.Hit x t.lo t.hi t.level → Priority.Valid (Hits.insert s t) d x
+@Hits.faithful : ∀ {d : Nat} {x : Priority.Row} {s : Priority.System} {ts : List Hits.Test},
+  (∀ (t : Hits.Test), t ∈ ts → t.hi ≤ d) →
+    (Priority.Valid (Hits.compile s ts) d x ↔
+      Priority.Valid s d x ∧ ∀ (t : Hits.Test), t ∈ ts → Singleton.Hit x t.lo t.hi t.level)
+@Hits.anyRow : ∀ {x : Priority.Row} {ts : List Hits.Test} (a : FirstSmaller.Schedule),
+  (∀ (t : Hits.Test), t ∈ ts → t.hi ≤ a.d) →
+    (Priority.Valid (Hits.compile a.law ts) a.d x ↔ Singleton.Good a (Hits.demands ts) x)
+@Hits.shiftedOrders : ∀ {ts : List Hits.Test} {a : FirstSmaller.Schedule} {c : Priority.Row},
+  Singleton.Walk a c (Hits.demands ts) →
+    ((∀ (n : Nat),
+        n < a.count →
+          FirstSmaller.Guard a n → Priority.Valid (Hits.compile a.law ts) a.d (Priority.shift a.d (a.src n) (a.x n))) ↔
+      Singleton.Augmented a ∧ LastArrow.Ordered a (Hits.demands ts))
+@Fixed.reverse : ∀ {a b : FirstSmaller.Schedule}, Fixed.Same a b → Fixed.Same b a
+@Fixed.decreasing : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts → ∀ {i j : Nat}, i < j → j < a.count → a.rank i = a.rank j → a.src j < a.src i
+@Fixed.transport : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    Singleton.Walk b g ts →
+      Fixed.Same a b →
+        ∀ {l e f i j : Nat},
+          LastArrow.Arrow a ts l e f →
+            i < b.count →
+              j < b.count →
+                Fixed.label a e = Fixed.label b i → Fixed.label a f = Fixed.label b j → LastArrow.Arrow b ts l i j
+@Fixed.sameEdges : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    Singleton.Walk b g ts → Fixed.Same a b → ∀ {u z : Fixed.Label}, Fixed.Edge a ts u z → Fixed.Edge b ts u z
+@Fixed.fixedGraph : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    Singleton.Walk b g ts → Fixed.Same a b → (Singleton.Actual b ts ↔ Singleton.Augmented b ∧ Fixed.Respects a ts b)
+@Fixed.compiledGraph : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {tests : List Hits.Test},
+  Singleton.Walk a c (Hits.demands tests) →
+    Singleton.Walk b g (Hits.demands tests) →
+      Fixed.Same a b →
+        ((∀ (n : Nat),
+            n < b.count →
+              FirstSmaller.Guard b n →
+                Priority.Valid (Hits.compile b.law tests) b.d (Priority.shift b.d (b.src n) (b.x n))) ↔
+          Singleton.Augmented b ∧ Fixed.Respects a (Hits.demands tests) b)
+@Fixed.bound : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {ts : Singleton.Demand} (w : Singleton.Walk a c ts)
+  (x y : Fixed.Links a ts), Fixed.index w x = Fixed.index w y → x = y
+@Orders.cleanIff : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s e →
+        Orders.Guard b e → (Orders.Clear b s e ↔ Priority.Valid b.law b.d (Priority.shift b.d e.src s.x))
+Orders.commute : ∀ (s : Orders.State) (e f : Orders.Event),
+  Orders.takeStep (Orders.takeStep s e) f = Orders.takeStep (Orders.takeStep s f) e
+@Orders.readyAfter : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Ready b s f → f ≠ e → Orders.Ready b (Orders.takeStep s e) f
+@Orders.readyBefore : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Frame b → Orders.Ready b (Orders.takeStep s e) f → f.rank < e.rank → Orders.Ready b s f
+@Orders.separated : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Frame b → b.ordinary s → Orders.Ready b s e → Orders.Ready b s f → e.rank < f.rank → e.src ≤ f.dest
+@Orders.higherStillEnabled : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s e → Orders.Enabled b s f → e.rank < f.rank → Orders.Enabled b (Orders.takeStep s e) f
+@Orders.persists : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event} (p : Nat),
+  Orders.Bad b s p → (Orders.takeStep s e).x p = s.x p → Orders.Bad b (Orders.takeStep s e) p
+@Orders.obstruction : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  ¬Orders.Clear b s e → Orders.Guard b e ∧ ∃ p, e.src ≤ p ∧ p < b.d ∧ Orders.Bad b s p
+@Orders.blockedLower : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s e →
+        Orders.Guard b e → Orders.Enabled b s f → ∀ (p : Nat), e.src ≤ p → p < b.d → Orders.Bad b s p → s.x p < f.rank
+@Orders.belowFixed : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s → Orders.Ready b s e → ∀ (p : Nat), s.x p + 1 < e.rank → (Orders.takeStep s e).x p = s.x p
+@Orders.existsMin : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Enabled b s e → ∃ f, Orders.Minimum b s f
+@Orders.tailCut : ∀ {b : Orders.Board} {s : Orders.State} (u z : List Orders.Event),
+  Orders.Success b s (u ++ z) → Orders.Steps b s u ∧ Orders.Success b (Orders.follow s u) z
+@Orders.appear : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event} (w : List Orders.Event),
+  Orders.Success b s w → s.pending e → e ∈ w
+@Orders.firstLow : ∀ {e : Orders.Event} (w : List Orders.Event),
+  e ∈ w → ∃ u f v, w = u ++ f :: v ∧ Orders.Higher e u ∧ f.rank ≤ e.rank
+@Orders.liftLow : ∀ {b : Orders.Board} {s : Orders.State} {e f : Orders.Event},
+  Orders.Frame b →
+    ∀ (u : List Orders.Event),
+      Orders.Higher e u → f.rank ≤ e.rank → Orders.Ready b (Orders.follow s u) f → Orders.Ready b s f
+@Orders.persistPrefix : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    ∀ (u : List Orders.Event),
+      b.ordinary s →
+        Orders.Steps b s u →
+          Orders.Higher e u → ∀ (p : Nat), s.x p < e.rank → Orders.Bad b s p → Orders.Bad b (Orders.follow s u) p
+@Orders.cutMinimum : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Minimum b s e →
+        ∀ (w : List Orders.Event), Orders.Success b s w → ∃ u z, w = u ++ e :: z ∧ Orders.Higher e u
+@Orders.insertion : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    ∀ (u z : List Orders.Event),
+      b.ordinary s →
+        Orders.Ready b s e →
+          Orders.Higher e u → Orders.Success b s (u ++ e :: z) → Orders.Success b (Orders.takeStep s e) (u ++ z)
+@Orders.forcedRank : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s e →
+        Orders.Guard b e →
+          ∀ (p : Nat),
+            e.src ≤ p →
+              p < b.d →
+                Orders.Bad b s p →
+                  ∀ (w : List Orders.Event), Orders.Success b s w → ∃ f, Orders.Ready b s f ∧ f.rank = s.x p + 1
+@Orders.afterCount : ∀ {b : Orders.Board} {s : Orders.State} {f : Orders.Event},
+  Orders.Frame b → b.ordinary s → Orders.Ready b s f → ∀ (p : Nat), p < b.d → s.x p < f.rank → p < f.src
+@Orders.atRightmostBad : ∀ {b : Orders.Board} {s : Orders.State} {e g : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s e →
+        Orders.Guard b e →
+          ∀ (p : Nat),
+            e.src ≤ p →
+              p < b.d →
+                Orders.Bad b s p →
+                  (∀ (i : Nat), p < i → i < b.d → ¬Orders.Bad b s i) →
+                    ∀ (w : List Orders.Event), Orders.Success b s w → Orders.Minimum b s g → g.rank = s.x p + 1
+@Orders.noNewAt : ∀ {b : Orders.Board} {s : Orders.State} {f : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Ready b s f →
+        ∀ (p : Nat),
+          p < b.d →
+            ¬Orders.Bad b s p →
+              Orders.Bad b (Orders.takeStep s f) p →
+                p + 1 = f.dest ∧ (Orders.takeStep s f).x p = s.x p ∧ b.law.gate (p + 1) (s.x p - 1) < f.rank - 1
+@Orders.lowerReady : ∀ {b : Orders.Board} {s : Orders.State} {e f g : Orders.Event},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Enabled b s e →
+        Orders.Ready b s f →
+          e.rank < f.rank → g.rank ≤ e.rank → Orders.Enabled b (Orders.takeStep s f) g → Orders.Enabled b s g
+@Orders.lastDeparture : ∀ {b : Orders.Board} {s : Orders.State} {e f g : Orders.Event},
+  Orders.Frame b →
+    Orders.Room b →
+      b.ordinary s →
+        Orders.Minimum b s e →
+          Orders.Enabled b s f →
+            e.rank < f.rank →
+              Orders.Minimum b (Orders.takeStep s f) g →
+                ∀ (z : List Orders.Event),
+                  Orders.Success b (Orders.takeStep s f) z → g.rank < f.rank ∧ Orders.Enabled b s g
+@Orders.liftInsert : ∀ {b : Orders.Board} {s : Orders.State} {e : Orders.Event} {x y : Orders.Word} {n : Nat},
+  Orders.Enabled b s e →
+    Orders.Route b (Orders.takeStep s e) Orders.Insert x y n → Orders.Route b s Orders.Insert (e :: x) (e :: y) n
+@Orders.greedySuccess : ∀ {b : Orders.Board} {s : Orders.State} {x : Orders.Word},
+  Orders.Greedy b s x → Orders.Success b s x
+@Orders.uniqueGreedy : ∀ {b : Orders.Board} {s : Orders.State} {x y : Orders.Word},
+  Orders.Frame b → b.ordinary s → Orders.Greedy b s x → Orders.Greedy b s y → x = y
+@Orders.toGreedy : ∀ {b : Orders.Board} {s : Orders.State} {x : Orders.Word},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Success b s x →
+        ∃ w m, Orders.Greedy b s w ∧ Orders.Route b s Orders.Insert x w m ∧ m ≤ List.length x ∧ w.length = List.length x
+@Orders.insertionBound : ∀ {b : Orders.Board} {s : Orders.State} {x y : Orders.Word},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Success b s x → Orders.Success b s y → ∃ m, Orders.Route b s Orders.Insert x y m ∧ m ≤ 2 * List.length x
+Orders.countBound : ∀ (r : Nat) (w : Orders.Word), Orders.lowerCount r w ≤ List.length w
+Orders.invBound : ∀ (w : Orders.Word), 2 * Orders.inversions w + List.length w ≤ List.length w * List.length w
+@Orders.reduces : ∀ {x y : Orders.Word},
+  Orders.SwapDown x y →
+    List.length x = List.length y ∧
+      Orders.inversions y + 1 = Orders.inversions x ∧ ∀ (r : Nat), Orders.lowerCount r y = Orders.lowerCount r x
+@Orders.descent : ∀ {b : Orders.Board} {s : Orders.State} {x : Orders.Word},
+  Orders.Frame b →
+    Orders.Room b →
+      b.ordinary s → Orders.Success b s x → Orders.Greedy b s x ∨ ∃ z, Orders.SwapDown x z ∧ Orders.Success b s z
+@Orders.swapToGreedy : ∀ {b : Orders.Board} {s : Orders.State} {x : Orders.Word},
+  Orders.Frame b →
+    Orders.Room b →
+      b.ordinary s →
+        Orders.Success b s x →
+          ∃ w m,
+            Orders.Greedy b s w ∧
+              Orders.Route b s Orders.SwapDown x w m ∧ m ≤ Orders.inversions x ∧ w.length = List.length x
+@Orders.adjacentBound : ∀ {b : Orders.Board} {s : Orders.State} {x y : Orders.Word},
+  Orders.Frame b →
+    Orders.Room b →
+      b.ordinary s →
+        Orders.Success b s x →
+          Orders.Success b s y → ∃ m, Orders.Route b s Orders.SwapDown x y m ∧ m ≤ List.length x * (List.length x - 1)
+@Orders.greedyIff : ∀ {b : Orders.Board} {s : Orders.State},
+  Orders.Frame b →
+    b.ordinary s →
+      ((∃ w, Orders.Success b s w) ↔ ∃ w, Orders.Greedy b s w ∧ ∀ (z : List Orders.Event), Orders.Greedy b s z → w = z)
+@Orders.weakAfter : ∀ {b : Orders.Board} {p : Priority.Row} {s : Orders.State} {e f : Orders.Event},
+  Orders.Weak b p s f → f ≠ e → Orders.Weak b p (Orders.takeStep s e) f
+@Orders.weakMinimum : ∀ {b : Orders.Board} {p : Priority.Row} {s : Orders.State} {e : Orders.Event},
+  Orders.Weak b p s e → ∃ f, Orders.Best b p s f
+@Orders.bringWeak : ∀ {b : Orders.Board} {p : Priority.Row} {s : Orders.State} {e : Orders.Event} {x : Orders.Word},
+  Orders.Relaxed b p s x →
+    Orders.Weak b p s e → ∃ z, Orders.Relaxed b p (Orders.takeStep s e) z ∧ List.length z + 1 = List.length x
+@Orders.chooseWeak : ∀ {b : Orders.Board} {p : Priority.Row} {s : Orders.State} {x : Orders.Word},
+  Orders.Relaxed b p s x → ∃ z, Orders.FastestRank b p s z ∧ List.length z = List.length x
+@Orders.exactToWeak : ∀ {b : Orders.Board} {p : Priority.Row} {s : Orders.State} {x : Orders.Word},
+  Orders.Frame b → b.ordinary s → Orders.BornLeast b p → s.x b.d = p b.d → Orders.Success b s x → Orders.Relaxed b p s x
+Orders.eventEq : ∀ (w : Orders.Word) (i : Nat) (hi : i < List.length w), Orders.eventAt w i = w[i]
+Orders.stateStep : ∀ (s : Orders.State) (w : Orders.Word) (i : Nat),
+  i < List.length w → Orders.stateAt s w (i + 1) = Orders.takeStep (Orders.stateAt s w i) (Orders.eventAt w i)
+@Orders.prefixTrace : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word} {base : Priority.Row},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.FastestRank b base s w →
+        ∀ (i : Nat),
+          i ≤ List.length w →
+            b.ordinary (Orders.stateAt s w i) ∧ Orders.FastestRank b base (Orders.stateAt s w i) (List.drop i w)
+@Orders.bestAt : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word} {base : Priority.Row},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.FastestRank b base s w →
+        ∀ (i : Nat), i < List.length w → Orders.Best b base (Orders.stateAt s w i) (Orders.eventAt w i)
+@Orders.pendingWord : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word} {base : Priority.Row},
+  Orders.FastestRank b base s w → ∀ (e : Orders.Event), s.pending e ↔ e ∈ w
+@Orders.pendingAt : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word} {base : Priority.Row},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.FastestRank b base s w →
+        ∀ (i : Nat),
+          i ≤ List.length w →
+            ∀ (e : Orders.Event),
+              (Orders.stateAt s w i).pending e ↔ ∃ j, i ≤ j ∧ j < List.length w ∧ Orders.eventAt w j = e
+@Orders.nextIn : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word} {base : Priority.Row},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.FastestRank b base s w →
+        ∀ (i j : Nat), i ≤ j → j < List.length w → (Orders.stateAt s w i).pending (Orders.eventAt w j)
+@Orders.bundle : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word},
+  Orders.Frame b →
+    b.ordinary s → Orders.Comparable b s → Orders.FastestRank b s.x s w → FirstSmaller.Run (Orders.dataOf b s w)
+@Orders.fromRelaxation : ∀ {b : Orders.Board} {s : Orders.State} {w : Orders.Word},
+  Orders.Frame b → b.ordinary s → Orders.Comparable b s → Orders.FastestRank b s.x s w → Orders.Success b s w
+@Orders.orderExistence : ∀ {b : Orders.Board} {s : Orders.State},
+  Orders.Frame b →
+    b.ordinary s →
+      Orders.Comparable b s → Orders.BornLeast b s.x → ((∃ w, Orders.Relaxed b s.x s w) ↔ ∃ w, Orders.Success b s w)
+Flat.rowsOK : ∀ (z : Flat.Node), z ∈ Flat.tab → Flat.verifiedNode z
+@Flat.agree : ∀ {s : Orders.State} {z : Flat.Node} {e : Orders.Event},
+  Flat.matchesNode s z → (Orders.Ready Flat.bd s e ↔ Flat.allowed z e)
+Flat.prior : ∀ (e f : Orders.Event), Flat.bd.before e f → e.rank ≤ f.rank
+Flat.instanceOK : Orders.Frame Flat.bd
+Flat.rootOK : Flat.bd.ordinary Flat.start
+Flat.checkIff : ∀ (s : Orders.State) (todo w : Orders.Word),
+  (∀ (f : Orders.Event), s.pending f ↔ f ∈ todo) → (Flat.check s todo w ↔ Orders.Success Flat.bd s w)
+Flat.words : Orders.Success Flat.bd Flat.start [Flat.A, Flat.B, Flat.C, Flat.D] ∧
+  Orders.Success Flat.bd Flat.start [Flat.A, Flat.C, Flat.D, Flat.B] ∧
+    ¬Orders.Success Flat.bd Flat.start [Flat.A, Flat.C, Flat.B, Flat.D]
+Flat.flatGate : ¬Orders.Room Flat.bd
+@Flat.isolated : ∀ {w z : Orders.Word},
+  Orders.Success Flat.bd Flat.start w → Orders.SwapDown w z → (w = Flat.names ↔ z = Flat.names)
+@Flat.separate : ∀ {w z : Orders.Word} {n : Nat},
+  Orders.Route Flat.bd Flat.start Orders.SwapDown w z n → (w = Flat.names ↔ z = Flat.names)
+Flat.disconnected : Orders.Frame Flat.bd ∧
+  Flat.bd.ordinary Flat.start ∧
+    ¬Orders.Room Flat.bd ∧
+      Orders.Success Flat.bd Flat.start Flat.names ∧
+        Orders.Success Flat.bd Flat.start [Flat.A, Flat.C, Flat.D, Flat.B] ∧
+          ¬∃ n, Orders.Route Flat.bd Flat.start Orders.SwapDown Flat.names [Flat.A, Flat.C, Flat.D, Flat.B] n
+@OneEdge.mustLow : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts → Singleton.Augmented a → ∀ {l j : Nat}, Singleton.Pivot a ts l j → OneEdge.Lowest a l
+@OneEdge.transfer : ∀ {a b : FirstSmaller.Schedule} {g : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk b g ts →
+    Fixed.Same a b → Singleton.Augmented b → ∀ {l j : Nat}, Singleton.Pivot a ts l j → OneEdge.Lowest a l
+@OneEdge.one : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    ∀ {u v s t : Fixed.Label}, OneEdge.Selected a ts u v → OneEdge.Selected a ts s t → u = s ∧ v = t
+@OneEdge.locate : ∀ {a : FirstSmaller.Schedule} {c : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    ∀ {r : Nat} {u v : Fixed.Label},
+      r < a.count ∧ FirstSmaller.Guard a r →
+        OneEdge.Lowest a (a.rank r) → OneEdge.Selected a ts u v → u.fst = a.rank r ∧ v.fst = a.rank r + 2
+@OneEdge.singleGraph : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {ts : Singleton.Demand},
+  Singleton.Walk a c ts →
+    Singleton.Walk b g ts → Fixed.Same a b → (Singleton.Actual b ts ↔ Singleton.Augmented b ∧ OneEdge.Checks a ts b)
+@OneEdge.oneGraph : ∀ {a b : FirstSmaller.Schedule} {c g : Priority.Row} {tests : List Hits.Test},
+  Singleton.Walk a c (Hits.demands tests) →
+    Singleton.Walk b g (Hits.demands tests) →
+      Fixed.Same a b →
+        (∀ (u z s t : Fixed.Label),
+            OneEdge.Selected a (Hits.demands tests) u z → OneEdge.Selected a (Hits.demands tests) s t → u = s ∧ z = t) ∧
+          ((∀ (n : Nat),
+              n < b.count →
+                FirstSmaller.Guard b n →
+                  Priority.Valid (Hits.compile b.law tests) b.d (Priority.shift b.d (b.src n) (b.x n))) ↔
+            Singleton.Augmented b ∧ OneEdge.Checks a (Hits.demands tests) b)
+Sharp.checkIff : ∀ (late : Bool) (x : Priority.Row), Sharp.check x ↔ Singleton.Good (Sharp.board late) Sharp.tests x
+Sharp.audited : ∀ (late : Bool), Sharp.table (Sharp.board late)
+Sharp.beyond : ∀ (late : Bool) (n i : Nat), 6 < i → Sharp.path late n i = 3
+Sharp.betweenEnds : ∀ (late : Bool) {z : Priority.Row},
+  Singleton.Good (Sharp.board late) Sharp.tests z → Singleton.Between 6 (Sharp.path late 0) (Sharp.path late 4) z
+@Sharp.noMiddle : ∀ {x y z : Priority.Row} {d s r : Nat},
+  Priority.Valid Sharp.law 6 z →
+    d < s →
+      s ≤ 6 →
+        s ≤ d + 2 ∧ Sharp.cap (d + 1) = 0 ∨ s = d + 1 →
+          (∀ (i : Nat), d ≤ i → i < s → x i + 1 = r ∧ y i = r) →
+            (∀ (i : Nat), i < d ∨ s ≤ i → y i = x i) →
+              Singleton.Between 6 x y z → Singleton.EqualOn 6 z x ∨ Singleton.EqualOn 6 z y
+Sharp.walk : ∀ (late : Bool), Singleton.Walk (Sharp.board late) Sharp.cap Sharp.tests
+Sharp.slack : ∀ (late : Bool), Singleton.Augmented (Sharp.board late)
+Sharp.same : Fixed.Same (Sharp.board false) (Sharp.board true)
+Sharp.good : Singleton.Actual (Sharp.board false) Sharp.tests
+Sharp.bad : ¬Singleton.Actual (Sharp.board true) Sharp.tests
+Sharp.sharp : Singleton.Walk (Sharp.board false) Sharp.cap Sharp.tests ∧
+  Singleton.Walk (Sharp.board true) Sharp.cap Sharp.tests ∧
+    Fixed.Same (Sharp.board false) (Sharp.board true) ∧
+      Singleton.Augmented (Sharp.board false) ∧
+        Singleton.Augmented (Sharp.board true) ∧
+          Singleton.Actual (Sharp.board false) Sharp.tests ∧
+            ¬Singleton.Actual (Sharp.board true) Sharp.tests ∧
+              OneEdge.Selected (Sharp.board false) Sharp.tests (1, 1, 3) (3, 4, 6)
+SharpFamily.reduce : ∀ (p : Nat) (b : Bool) {z : Priority.Row},
+  Singleton.Good (SharpFamily.fam p b) Sharp.tests z →
+    Singleton.Good (Sharp.board b) Sharp.tests (SharpFamily.liftRow 0 z)
+SharpFamily.expand : ∀ (p : Nat) (b : Bool) {z : Priority.Row},
+  Singleton.Good (Sharp.board b) Sharp.tests z →
+    Singleton.Good (SharpFamily.fam p b) Sharp.tests (SharpFamily.liftRow p z)
+SharpFamily.ends : ∀ (p : Nat) (b : Bool) {z : Priority.Row},
+  Singleton.Good (SharpFamily.fam p b) Sharp.tests z →
+    Singleton.Between 6 ((SharpFamily.fam p b).x 0) ((SharpFamily.fam p b).x 4) z
+SharpFamily.walk : ∀ (p : Nat) (b : Bool), Singleton.Walk (SharpFamily.fam p b) (SharpFamily.cap p) Sharp.tests
+SharpFamily.compatible : ∀ (p : Nat), Fixed.Same (SharpFamily.fam p false) (SharpFamily.fam p true)
+SharpFamily.grade : ∀ (p : Nat) (b : Bool), SharpFamily.Graded (SharpFamily.fam p b)
+SharpFamily.slack : ∀ (p : Nat) (b : Bool), Singleton.Augmented (SharpFamily.fam p b)
+SharpFamily.switch : ∀ (p : Nat) (b : Bool) (n : Nat),
+  Priority.shift 6 ((SharpFamily.fam p b).src n) ((SharpFamily.fam p b).x n) =
+    SharpFamily.liftRow p (Priority.shift 6 ((Sharp.board b).src n) ((Sharp.board b).x n))
+SharpFamily.success : ∀ (p : Nat), Singleton.Actual (SharpFamily.fam p false) Sharp.tests
+SharpFamily.failure : ∀ (p : Nat), ¬Singleton.Actual (SharpFamily.fam p true) Sharp.tests
+SharpFamily.needed : ∀ (p : Nat), ∃ u v, OneEdge.Selected (SharpFamily.fam p false) Sharp.tests u v
+SharpFamily.everyK : ∀ (k : Nat),
+  3 ≤ k →
+    ∃ p,
+      (SharpFamily.fam p false).x 0 (SharpFamily.fam p false).d = k ∧
+        Singleton.Walk (SharpFamily.fam p false) (SharpFamily.cap p) Sharp.tests ∧
+          Singleton.Walk (SharpFamily.fam p true) (SharpFamily.cap p) Sharp.tests ∧
+            (∀ (b : Bool) (z : Priority.Row),
+                Singleton.Good (SharpFamily.fam p b) Sharp.tests z →
+                  Singleton.Between 6 ((SharpFamily.fam p b).x 0) ((SharpFamily.fam p b).x 4) z) ∧
+              Fixed.Same (SharpFamily.fam p false) (SharpFamily.fam p true) ∧
+                SharpFamily.Graded (SharpFamily.fam p false) ∧
+                  SharpFamily.Graded (SharpFamily.fam p true) ∧
+                    Singleton.Augmented (SharpFamily.fam p false) ∧
+                      Singleton.Augmented (SharpFamily.fam p true) ∧
+                        Singleton.Actual (SharpFamily.fam p false) Sharp.tests ∧
+                          ¬Singleton.Actual (SharpFamily.fam p true) Sharp.tests ∧
+                            ∃ u v, OneEdge.Selected (SharpFamily.fam p false) Sharp.tests u v
+EXPECTED TYPE REJECTION 1 line 250
+EXPECTED TYPE REJECTION 2 line 242
+EXPECTED TYPE REJECTION 3 line 605
+EXPECTED TYPE REJECTION 4 line 950
+EXPECTED TYPE REJECTION 5 line 844
+EXPECTED TYPE REJECTION 6 line 1060
+EXPECTED TYPE REJECTION 7 line 1200
+replaying Contracts with --fresh
+PASS 178 imported types, theorem inventory, axiom checks and fresh kernel replay

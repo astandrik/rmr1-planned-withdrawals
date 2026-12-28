@@ -1,0 +1,123 @@
+\page{Sensitivity and failed fits}\label{sec:sensitivity}
+\topic{One day and one choice of fragments}
+Using calendar L with the primary A reading, shifting the fixed exit ages together by $-1$ or $+1$ day while leaving release dates unchanged gives lower contrasts of 46.50 or 46.40 days. Starting an uncertain interval a day after its last qualifying test, with a floor of 580, gives 46.46 days. Widening the A windows to five pixels and translating the observation ages together by a day in either direction leaves the lower value at 46.44. Removing the October deadline also leaves the primary L interval unchanged.
+
+Under the sparse reading alone in L, admissible female denominators are $\{38,40,42\}$ and $\{38,42,45\}$ for controls and rapamycin, respectively. The contrast ranges from 33.40 to 148.32 days. Requiring A, B and the sparse reading together yields 47.14 to 123.14 days. These are discrete choices of calibration and fragments. We have no probability model for the errors of the drawing.
+
+\topic{An immediate schedule fails}
+Consider the control A window at 806--809. The observed retained count must be 19 for $m=38$. At every date in that window there have been 23 registry exits. Applying the exact ranks \eqref{eq:ranks} removes five, leaving only 18. Thus a fixed-entry interpretation with all collections at precisely their ideal ranks fails. The source does not require exact immediate execution. With delay, both female series fit. If timing alone is imposed without any plot readings, the L contrast ranges from 44.86 to 126.46 days. The information from timing and from the plot overlaps considerably.
+
+\subpage{Why the primary male comparison has no estimate}\label{sec:male}
+Among the original 50 males coded as rapamycin, the primary window MR12 requires a displayed fraction below 78\% at an age between 782 and 785 days. Even taking the five-pixel window and shifting its upper endpoint one day later, the height is at most $1269/1624$ by age 788. The floor argument requires
+\[
+            R_{788}\ \ge\ \left\lceil38(1-1269/1624)\right\rceil=9.
+\]
+In L, the seven trusted dates through 788 are $581,597,702,709,759,766,770$. The one disputed record can contribute at most one more. The three blanks are unavailable. Thus even the original count is at most eight. A softer horizontal bracketing rule cannot remedy this failure.
+
+\topic{Changing the roster}
+The two additional male records have ages 678 and 826 at exit. With these two included, the A reading admits $m=40$ and the primary male control reading admits $m=38$. In L the original-cohort mean difference, using denominators 52 and 50 for time, has extrema
+\[
+                -399/260,\qquad 31677/650
+                 \quad\text{days}.
+\]
+The treated totals are 16,607 to 17,714, versus 14,596 to 16,045 in controls. The range contains both signs. The additional animals’ assignment codes alone do not establish that these two animals were included in the plotted series. The curves are by age. The absolute age cutoff for the two additional animals is 14 days earlier, which is immaterial for their fixed exits.
+
+\topic{Changing the evidence}
+The sparser reading alone does not impose MR12. For the original 50 males per arm it permits a denominator of 40 or 44 in the rapamycin arm and 38, 42 or 46 among controls. The L contrast then runs from $-13.90$ to $58.12$ days. Compatibility of a coarser observation does not invalidate the contradiction for the more detailed one.
+
+The failure is a diagnostic of the conjunction of a date policy, panel mapping, roster, budget and survival convention. It does not establish which is wrong. We report no primary A estimate for the male 50-versus-50 comparison.
+
+\page{What the result leaves open}\label{sec:limits}
+The sharp results describe a specified registry under counterfactual completion rules. The dates in the public database have not been authenticated as the final event ledger used to draw the panels. The group labels and the 12-record budget could be wrong for particular strata. The investigators themselves note operational changes \cite{oct}, and later reported incomplete data collection \cite{update}.
+
+The principal biological uncertainty is the relation between recorded exits and survival if a scheduled procedure had not taken place. The lower bounds allow no benefit from postponing collection. The upper bounds permit even an animal near death to live to the horizon. We do not assume random selection for collection, invariance of housing conditions under real postponement, or a common frailty distribution. Our hypothetical completion rule treats the endpoints of all nonwithdrawn animals as fixed. The data do not identify spillovers or distinguish natural death from a humane endpoint.
+
+\topic{Why 46.44 is not a confidence bound}
+For scale only, suppose one fixed analysis of 100 independent bounded outcomes, 50 per arm, each in $[0,420]$, with an actual completed sample inside the claimed set. Hoeffding's inequality \cite{hoeffding} would give a two-sided 95\% deviation radius for the sample mean difference from its expectation of
+\[
+             420\sqrt{\tfrac12(1/50+1/50)\log(40)}
+                  \simeq 114.08\ \text{days}.
+\]
+Even this illustrative enlargement of the L range includes zero. The calculation is conservative. It is not a test on the RMR1 animals. Independence, assignment units and possible cage effects have not been established. No selection adjustment is supplied for choosing this question after earlier exploratory analyses. A wider interval here cannot exclude a genuine benefit either.
+
+\topic{Information worth obtaining}
+A roster-to-curve crosswalk and dated withdrawal indicators would directly test the assumptions. A less detailed release could still help. It could give the number initially assigned, the denominator actually drawn, and cumulative ordinary and planned exits at the four female deadlines and the disputed male date. The finite calculation could then be repeated with verified counts in place of pixel inequalities. Grip measurements are used only to constrain dates. This study cannot establish improved recovery, a mechanism of aging, or human longevity.
+
+\page{Relation to earlier work}\label{sec:prior}
+\topic{Survival with incomplete observation}
+Peterson \cite[Theorems 1 and 3]{peterson} gives marginal bounds and empirical versions. Bedford and Meilijson \cite[Definition 1 and Theorem 1]{bedford} characterize feasibility under mutual censoring, addressing atoms and coincident latent events. Their monotone residual and quantile assignment closely anticipate \eqref{eq:completion} for fixed roles. Here several animals can exit on the same day, and one omitted animal can finish on its own exit day. Neither convention supplies a known latent tied cause. We study conditional integer histories over a constrained family of masks.
+
+The ordering bound for the product limit is classical \cite[Section 4.1]{km}. Theorem~\ref{th:floor} uses nested prefix quotas, a laminar matroid \cite{laminar} with earlier dates carrying weakly greater gain. Greedy optimization is standard \cite{edmonds}. The empirical question is which readings suffice and how weak they can be.
+
+Published-curve reconstruction methods \cite{guyot,liu,kim} address survival summaries when individual histories are unavailable. Tai, Wang and Wells \cite{tai} study uncertainty in censoring placement within risk-table intervals. We instead fix or bound registry dates, change a whole-curve retained subset, and ask for all integer totals and their compatible profiles at a specified survival count. Related preprints by the author concern an area and Greenwood error \cite{greenwood}, or the distribution of life-days across hypothetical cross-arm matches in a different mouse program \cite{late}. Here there is no cross-arm matching or Greenwood input.
+
+\topic{Order and reconfiguration}
+Prefix paths between two boundaries are familiar from lattice path matroids \cite{bonin,knauer}. Distributive orders, ideals and their maximal chains are classical \cite{stanley,felsner}. In particular, once a coordinate system of weighted ideal elements has been found, a component test by freezing expensive elements is natural. In our setting one must find those coordinates even when a feasible rank skips occupied dates.
+
+Definition 3.1 of Gopalan et al. \cite{gopalan} uses connected witness sets with witnesses shared by neighboring choices. Their Lemma 4.3 addresses distances in a Boolean setting. Schwerdtfeger \cite[Section 3.1]{schwer} corrects an application of structural expressibility. We use the proof pattern directly, without invoking a Boolean classification or substitution theorem. Mouawad et al. \cite[Lemmas 7--9]{flips} characterize positive flip sequences by a partial order under their relation hypotheses and use exchanges to reorder such moves. Our ordinary moves have the same ideal structure. The extra condition here is that a move must still admit an interpolating completed profile.
+
+Once a poset is supplied, swaps of incomparable elements connect its linear extensions \cite{massow}. Equivalently paths between two given ideals are related by diamond moves \cite[Theorem 3.2]{diamonds}. Dukes and Sohn \cite[Theorem 3.14]{traces} characterize feasible orders by a union of linear extensions over possible activity sets under explicit precedence and response constraints. We fix the event set and ask whether constraints on a \emph{different row at each move} reduce to precedences. In Theorem~\ref{th:hits} the work is the derivation of one fixed graph with at most one extra edge in total. The swap bound for that graph is classical.
+
+\topic{Why use a separate ordering argument?}
+For monotone availability functions, an available event stays available as the executed set grows \cite{anti}. In the example with two allowed counts in Section~\ref{sec:hits}, rank 1 is enabled, becomes blocked after 4 and is enabled again after 2. Even the prefixes that have a successful completion fail the greedoid language exchange axiom \cite[Definition 8.2.2]{greed}. After the common prefix $213$, both $14$ and $4$ are extendible. The only additional letter from the longer word is 1, but $41$ has no successful continuation. The repeated rank names in the common prefix refer to distinct earlier events.
+
+The obstruction has the form of a forbidden ordering of three events, a familiar constraint type \cite{ternary}. In a slack word an internal failure for a guarded event at column $i$ is equivalent to
+\[
+      X_i\ge B_i(q-1)+2,\qquad X_{i-1}<q+1
+\]
+for some $q$ between the guard rank and $k$. Take $q=X_{i-1}$ in one direction and use monotonicity in the other. When both thresholds vary, the first has already activated and the second has not. The move cannot lie between their activations in this direction. Here the same failure blocks an entire range of sources, a property used in the priority proofs.
+
+For comparison, jumps generate zigzag permutation languages \cite[Section 2]{jumps}. Their recursive endpoint-insertion property requires at least eight words for four distinct events. The flat example in Appendix~\ref{sec:orders} has two. Our insertion argument constructs a path to a shared greedy word. It does not enumerate all words.
+
+We propose the simultaneous choice in Theorem~\ref{th:joint}, the sufficiency of slack for \emph{existence} with a specified priority witness, the exact-count reduction, and the normalization of successful orders by insertions or, under strict progress, by adjacent exchanges. The literature comparison is targeted. It does not establish priority or optimal constants.
+
+\page{Reproducibility and verification}\label{sec:audit}
+\topic{Design of the checks}
+Earlier analysis had revealed the date conflicts, basic contrast and two digitizations. We selected the four inequalities, budget sweep and extension tests after seeing the data.
+
+The software release provides the input hashes, \code{replay.py}, support tables and proof sources. The reconstruction reproduced 202 ledger entries, 221 boxes with variants and 1,080 earlier specifications. Of 176 detailed settings, 134 were feasible. These settings reuse the same study.
+
+The attached code records 3,136 endpoint histories. A separate program checks their roles, readings, dates and completions. Extremality is checked separately by dynamic optimization and integer support propagation on the same graph. There were 2,200 small labelled tests against literal enumeration of flexible calendars. A base-R calculation from SQLite enumerated blocks in both female D arms and checked all 25 conditional supports. An independent program in a separate OpenResearch session used the same coordinates and its own data extraction. The 410 distinct top totals across arms and all component-count changes agreed. These checks share the assumed panel mapping.
+
+\topic{Stress tests of the statements}
+The rank checks, including flat ceilings, covered 207,384 four-day specifications and 3,000 seeded instances. Direct selection tests agreed with the extension criteria on 5,915 nonempty small cases and 4,500 further instances. The priority test was also compared with direct search on 15,915 nonempty instances. The test families overlap.
+
+\topic{Checks added for the order theorems}
+One program generated 2,679 distinct nonempty families across nine small column and rank sizes. With gaps of one to three days it gave 113,337 cases. Of these, 51,099 met \eqref{eq:grade} and another 34,847 met \compcond{}. On this class it compared reachability with priority. It examined 976,331 word occurrences in intervals with multiple solutions, including 321,307 canonical orders needing no change. It checked insertions at departures and adjacent repair at last departures for families admitting strict progress.
+
+For Theorem~\ref{th:hits} a separate program enumerated labelled subsets and checked literal interpolation at every intermediate integer total in slice $e=1$. It compared the sets of transitions occurring on \emph{complete} paths from $P$ to $C$ with those obtained from the fixed graph. The two calculations agreed on 68,959 applicable single-window instances and 4,078 applicable generated inputs with multiple windows. Only nine of the single-window cases, all with dates $1,3,4,4,6,6$, distinguish slack from exact success. None of the generated cases does. We therefore added 288 instances deliberately including a nonredundant arrow. The slack graph admitted 720 extra words across them. The three tests also covered 486,961 prefix visits including the empty and complete walks. The supplement specifies each grid. These counts measure algorithm checks, not biological replication.
+
+\subpage{What the formal statements certify}\label{sec:formal}
+The Lean 4.37.1 package checks 178 named statements by separate import and fresh kernel replay. The original modules cover count projection, connectivity and interpolation for strictly progressive occupied steps, weighted integer components in that case, and conditional arithmetic for the four control bounds. The added modules derive the priority invariants and verify the decision equivalence, greedy insertions, both distance bounds and the flat counterexample at the event level. They also prove the exact-hit equivalence on arbitrary rows, invariance of the added edges across orders with the same events, and sufficiency of one edge. For every $k\ge3$ the formal example has two slack words on the same events. Exactly one of those two passes the shift tests.
+
+The inputs include the ordinary event representation, legal ordinary transitions and specified comparison conditions. Deriving that representation from the data, the complete simultaneous construction, the moving-calendar algorithm and the empirical pipeline remain outside the formal proof. Appendix~\ref{sec:inputs} provides numerical inputs for checking calculations by hand. The computational counts and kernel checks are reports from the supplement.
+
+\clearpage
+\topic{Where to check each assertion}
+The file \code{formal/Contracts.lean} checks each named declaration against a frozen type after import. The checker compares names, types and axiom reports, deliberately tries seven type mismatches and replays the compiled dependencies in a fresh kernel.
+
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}p{0.49\linewidth}@{}}
+\toprule
+Declaration & Conclusion under its stated inputs\\
+\midrule
+\texttt{Orders.orderExistence} & Slack and exact existence agree.\\
+\texttt{Orders.fromRelaxation} & The slack-priority word succeeds.\\
+\texttt{Hits.anyRow} & Compiled windows check arbitrary rows.\\
+\texttt{OneEdge.oneGraph} & A single graph tests a second walk, with at most one extra pair.\\
+\texttt{SharpFamily.everyK} & The extra test is necessary in the worst case for every $k\ge3$.\\
+\texttt{Orders.greedyIff} & Exact priority decides existence.\\
+\texttt{Orders.insertionBound} & At most $2M$ single-event insertions.\\
+\texttt{Orders.adjacentBound} & At most $M(M-1)$ swaps with room.\\
+\texttt{Flat.disconnected} & Two successes in different components.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Contributions and AI disclosure}
+\noindent Anton Standrik posed the question, directed the research, and personally checked the proofs, results, code and figures. He takes responsibility for this work.
+
+OpenAI GPT-6 in Codex developed mathematical arguments, searched the literature, examined sources, wrote and ran the analysis and Lean checks, prepared the figures, and drafted and revised the paper. Two GPT-6.3 Astra sessions in OpenResearch~\cite{openresearch} contributed. The first independently analyzed the problem and data and contributed to the priority and reordering proofs. The second began with an anonymized manuscript and proposed the exact-count question. Codex and the second reader separately reduced the candidates to one per level. Codex then proposed one edge in total and proved sharpness. Given the stronger conjecture without the proof, the reader supplied another proof and suggested padding at the horizon. Subsequent exchanges shared arguments and checked assumptions. These AI reviews do not constitute external human peer review.
+
+\topic{Reproducible materials}
+The \href{https://github.com/astandrik/rmr1-planned-withdrawals}{GitHub repository} contains the code, derived tables and proof sources. Cite software version 1.0.0 at \doi{10.5281/zenodo.25727137}. See Section~\ref{sec:sample} for the original sources.

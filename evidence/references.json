@@ -1,0 +1,398 @@
+[
+  {
+    "label": "design",
+    "url": "https://levf.org/rmr-program/rmr1/rmr1-study-design/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "Study Design - RMR1 (Robust Mouse Rejuvenation Program: Study 1) - LEV Foundation"
+  },
+  {
+    "label": "oct",
+    "url": "https://levf.org/2024/10/06/rmr-updates-october-6-2024/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "RMR Updates: October 6th, 2024 - LEV Foundation"
+  },
+  {
+    "label": "repo",
+    "url": "https://github.com/levfoundation/rmr1/tree/80de8e5edde9597857690c872bdabf52bd8c6652/data",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "rmr1/data at 80de8e5edde9597857690c872bdabf52bd8c6652 · levfoundation/rmr1 · GitHub"
+  },
+  {
+    "label": "discussion",
+    "url": "https://levf.org/rmr-program/rmr1/rmr1-discussion-conclusions/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "Discussion & Conclusions - Robust Mouse Rejuvenation Program: Study 1 - LEV Foundation"
+  },
+  {
+    "label": "km",
+    "url": "10.1080/01621459.1958.10501452",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Nonparametric Estimation from Incomplete Observations",
+    "journal": "Journal of the American Statistical Association",
+    "page": "457-481",
+    "year": [
+      1958,
+      6
+    ],
+    "names": [
+      "Kaplan",
+      "Meier"
+    ]
+  },
+  {
+    "label": "gopalan",
+    "url": "https://arxiv.org/abs/cs/0609072v2",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[cs/0609072v2] The Connectivity of Boolean Satisfiability: Computational and Structural Dichotomies"
+  },
+  {
+    "label": "lewis",
+    "url": "10.1080/14728222.2024.2330425",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Combining rejuvenation interventions in rodents: a milestone in biomedical gerontology whose time has come",
+    "journal": "Expert Opinion on Therapeutic Targets",
+    "page": "501-511",
+    "year": [
+      2024,
+      3,
+      18
+    ],
+    "names": [
+      "Lewis",
+      "de Grey"
+    ]
+  },
+  {
+    "label": "kickoff",
+    "url": "https://levf.org/2023/02/26/rmr-updates-february-26-2023/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "RMR Updates: February 26th, 2023 - LEV Foundation"
+  },
+  {
+    "label": "update",
+    "url": "https://levf.org/2026/12/01/2026-end-of-year-fundraiser/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "LEV Foundation 2026 End-of-Year Fundraiser"
+  },
+  {
+    "label": "last",
+    "url": "https://levf.org/2025/05/31/rmr-updates-may-31-2025/",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "RMR Updates: May 31st, 2025 - LEV Foundation"
+  },
+  {
+    "label": "hoeffding",
+    "url": "10.1080/01621459.1963.10500830",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Probability Inequalities for Sums of Bounded Random Variables",
+    "journal": "Journal of the American Statistical Association",
+    "page": "13-30",
+    "year": [
+      1963,
+      3
+    ],
+    "names": [
+      "Hoeffding"
+    ]
+  },
+  {
+    "label": "peterson",
+    "url": "10.1073/pnas.73.1.11",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Bounds for a joint distribution function with fixed sub-distribution functions: Application to competing risks",
+    "journal": "Proceedings of the National Academy of Sciences",
+    "page": "11-13",
+    "year": [
+      1976,
+      1
+    ],
+    "names": [
+      "Peterson"
+    ]
+  },
+  {
+    "label": "bedford",
+    "url": "10.1214/aos/1031594734",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "A characterization of marginal distributions of (possibly dependent) lifetime variables which right censor each other",
+    "journal": "The Annals of Statistics",
+    "page": "1622-1645",
+    "year": [
+      1997,
+      8,
+      1
+    ],
+    "names": [
+      "Bedford",
+      "Meilijson"
+    ]
+  },
+  {
+    "label": "laminar",
+    "url": "https://arxiv.org/abs/1606.08354",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1606.08354] Laminar Matroids"
+  },
+  {
+    "label": "edmonds",
+    "url": "10.1007/BF01584082",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Matroids and the greedy algorithm",
+    "journal": "Mathematical Programming",
+    "page": "127-136",
+    "year": [
+      1971,
+      12
+    ],
+    "names": [
+      "Edmonds"
+    ]
+  },
+  {
+    "label": "guyot",
+    "url": "10.1186/1471-2288-12-9",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan-Meier survival curves",
+    "journal": "BMC Medical Research Methodology",
+    "page": null,
+    "year": [
+      2012,
+      2,
+      1
+    ],
+    "names": [
+      "Guyot",
+      "Ades",
+      "Ouwens",
+      "Welton"
+    ]
+  },
+  {
+    "label": "liu",
+    "url": "10.1186/s12874-021-01308-8",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "IPDfromKM: reconstruct individual patient data from published Kaplan-Meier survival curves",
+    "journal": "BMC Medical Research Methodology",
+    "page": null,
+    "year": [
+      2021,
+      6,
+      1
+    ],
+    "names": [
+      "Liu",
+      "Zhou",
+      "Lee"
+    ]
+  },
+  {
+    "label": "kim",
+    "url": "10.1016/j.conctc.2025.101542",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Reconstructing patient level survival data from published Kaplan-Meier curves",
+    "journal": "Contemporary Clinical Trials Communications",
+    "page": "101542",
+    "year": [
+      2025,
+      10
+    ],
+    "names": [
+      "Kim",
+      "Chalise",
+      "He"
+    ]
+  },
+  {
+    "label": "tai",
+    "url": "https://arxiv.org/abs/2611.34326",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[2611.34326] Pseudo-IPD Reconstruction from Published Kaplan-Meier Curves under Unidentified Within-Interval Censoring"
+  },
+  {
+    "label": "greenwood",
+    "url": "https://www.alphaxiv.org/abs/2612.lifespan-greenwood",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "What can a Kaplan–Meier summary tell us about lifespan? | alphaXiv"
+  },
+  {
+    "label": "late",
+    "url": "https://www.alphaxiv.org/abs/2612.rapamycin-late-life-days",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "Where do the extra late-life days accrue in mice assigned to rapamycin? | alphaXiv"
+  },
+  {
+    "label": "bonin",
+    "url": "https://arxiv.org/abs/math/0211188",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[math/0211188] Lattice path matroids: enumerative aspects and Tutte polynomials"
+  },
+  {
+    "label": "knauer",
+    "url": "https://arxiv.org/abs/1701.05529v2",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1701.05529v2] On lattice path matroid polytopes: integer points and Ehrhart polynomial"
+  },
+  {
+    "label": "stanley",
+    "url": "10.1007/BF02187680",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Two poset polytopes",
+    "journal": "Discrete &amp; Computational Geometry",
+    "page": "9-23",
+    "year": [
+      1986,
+      3
+    ],
+    "names": [
+      "Stanley"
+    ]
+  },
+  {
+    "label": "felsner",
+    "url": "https://arxiv.org/abs/0811.1541",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[0811.1541] Distributive Lattices, Polyhedra, and Generalized Flow"
+  },
+  {
+    "label": "schwer",
+    "url": "https://arxiv.org/abs/1312.4524v6",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1312.4524v6] A Computational Trichotomy for Connectivity of Boolean Satisfiability"
+  },
+  {
+    "label": "flips",
+    "url": "https://arxiv.org/abs/1404.3801",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1404.3801] Shortest reconfiguration paths in the solution space of Boolean formulas"
+  },
+  {
+    "label": "massow",
+    "url": "https://arxiv.org/abs/0809.1828",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[0809.1828] Diametral Pairs of Linear Extensions"
+  },
+  {
+    "label": "anti",
+    "url": "10.4230/LIPIcs.ESA.2025.104",
+    "http": "200",
+    "error": 0,
+    "title": "Optimal Antimatroid Sorting",
+    "provider": "DataCite",
+    "canonical": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2025.104"
+  },
+  {
+    "label": "ternary",
+    "url": "https://arxiv.org/abs/1410.2371",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1410.2371] Satisfying ternary permutation constraints by multiple linear orders or phylogenetic trees"
+  },
+  {
+    "label": "diamonds",
+    "url": "https://arxiv.org/abs/2604.26472",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[2604.26472] Order-Sensitive Sequential Interventions on Ideal Lattices"
+  },
+  {
+    "label": "traces",
+    "url": "https://arxiv.org/abs/2311.12218",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[2311.12218] Characterizing traces of processes defined by precedence and response constraints: an order theory approach"
+  },
+  {
+    "label": "greed",
+    "url": "10.1017/CBO9780511662041.009",
+    "http": "200",
+    "error": 0,
+    "provider": "Crossref",
+    "title": "Introduction to Greedoids",
+    "journal": "Matroid Applications",
+    "page": "284-357",
+    "year": [
+      1992,
+      3,
+      5
+    ],
+    "names": [
+      "Björner",
+      "Ziegler"
+    ]
+  },
+  {
+    "label": "jumps",
+    "url": "https://arxiv.org/abs/1906.06069",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "[1906.06069] Combinatorial generation via permutation languages. I. Fundamentals"
+  },
+  {
+    "label": "openresearch",
+    "url": "https://github.com/alphaXiv/OpenResearch",
+    "http": "200",
+    "error": 0,
+    "provider": "public landing page",
+    "title": "GitHub - alphaXiv/OpenResearch: Turn your coding agents into research agents · GitHub"
+  }
+]

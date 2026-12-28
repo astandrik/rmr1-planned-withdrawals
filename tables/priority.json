@@ -1,0 +1,36 @@
+{
+  "F1": {
+    "events": 17,
+    "ordered": false,
+    "pair": [
+      [
+        8,
+        688,
+        689
+      ],
+      [
+        20,
+        815,
+        822
+      ]
+    ],
+    "reason": "unequal"
+  },
+  "F2": {
+    "events": 46,
+    "ordered": false,
+    "pair": [
+      [
+        15,
+        860,
+        864
+      ],
+      [
+        16,
+        864,
+        867
+      ]
+    ],
+    "reason": "unequal"
+  }
+}

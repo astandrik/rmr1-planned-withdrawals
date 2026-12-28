@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the software version for the computation and the preprint for the mathematical and empirical results."
+type: software
+title: "Joint bounds for lifespan and survival in the RMR1 mouse study"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/astandrik/rmr1-planned-withdrawals"
+license: MIT
+keywords:
+  - partial identification
+  - survival analysis
+  - planned withdrawals
+  - lifespan
+  - reconfiguration
+  - Lean
+doi: "10.5281/zenodo.25727137"

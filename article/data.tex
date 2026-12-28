@@ -1,0 +1,150 @@
+\clearpage\section{Inputs for direct replication}\label{sec:inputs}
+All dates are integer ages in days. These are registry exits with unresolved causes. A superscript in parentheses denotes multiplicity. F1 and F2 are female control and rapamycin groups. M1 and M2 are the corresponding male groups. Each has 50 starting records. The variable entries below are additional to the fixed lists within those 50.
+\topic{F1 fixed dates in both calendars, 50 rows}
+$588$, $589$, $609$, $623$, $633$, $637$, $663$, $688^{(2)}$, $689$, $700^{(6)}$, $722$, $742$, $755$, $778$, $787$, $794$, $799$, $814$, $815^{(2)}$, $822$, $828^{(4)}$, $841^{(2)}$, $842$, $848^{(2)}$, $868$, $876$, $890^{(2)}$, $906$, $909$, $910$, $911$, $932^{(2)}$, $934$, $1000$, $1002$, $1043$.
+\topic{F2 fixed dates in both calendars, 45 rows}
+$593$, $681$, $706$, $722$, $741$, $793$, $797$, $808$, $815$, $820$, $829$, $836$, $839$, $860$, $864^{(5)}$, $867$, $871$, $879$, $883$, $897^{(3)}$, $906$, $912$, $937$, $966$, $971$, $976$, $982$, $1002$, $1010^{(2)}$, $1058$, $1065$, $1097$, $1100^{(2)}$, $1105^{(3)}$, $1118$.
+\topic{M1 fixed dates in both calendars, 47 rows}
+$589$, $596$, $610$, $650$, $716$, $722$, $727$, $738$, $742$, $773$, $786^{(4)}$, $793^{(2)}$, $834$, $840$, $842$, $866$, $883$, $895$, $908$, $912$, $923$, $926^{(4)}$, $938$, $958$, $974$, $975$, $987$, $991$, $993$, $1010^{(2)}$, $1017$, $1018$, $1019^{(2)}$, $1023$, $1038$, $1046$, $1052^{(2)}$.
+\topic{M2 fixed dates in both calendars, 46 rows}
+$581$, $597$, $702$, $709$, $759$, $766$, $770$, $807$, $836$, $840^{(3)}$, $845$, $869$, $874$, $892$, $895$, $903$, $923^{(2)}$, $926$, $942$, $943$, $949$, $953$, $954^{(4)}$, $955$, $956$, $958$, $983$, $990$, $991$, $1008$, $1014$, $1036$, $1037^{(2)}$, $1045$, $1072$, $1091$, $1105^{(2)}$, $1115$.
+\topic{Other rows}
+In F1 there are no others. F2 has three blanks in $[1005,1296]$ and two dates $826,897$ in D, replaced in L by $[580,1296]$ and $[842,1296]$, respectively. M1 has two blanks in $[1047,1296]$ and M2 has three in that interval. Dates 778 in M1 and 746 in M2 become $[580,1296]$ in L. Each interval permits every integer independently. For the enlarged M2 group add two fixed exits, 678 and 826.
+\topic{File identities}
+The \href{https://github.com/levfoundation/rmr1/tree/80de8e5edde9597857690c872bdabf52bd8c6652/data}{registry revision} and \href{https://levf.org/rmr-program/rmr1/rmr1-discussion-conclusions/}{panel source} accompany this appendix. The numerical tables that follow use the two specific panel versions identified below. Prefixes are the first 16 hexadecimal characters of SHA-256. The supplement records full checksums.
+\begin{center}\small\begin{tabular}{@{}lrl@{}}\toprule Object & Bytes & Hash prefix\\\midrule
+\href{https://raw.githubusercontent.com/levfoundation/rmr1/80de8e5edde9597857690c872bdabf52bd8c6652/data/mouse_study.db}{mouse\_study.db} & 671744 & 6da5dd1c88600a0f\\
+\href{https://raw.githubusercontent.com/levfoundation/rmr1/80de8e5edde9597857690c872bdabf52bd8c6652/data/group_description.csv}{group\_description.csv} & 1049 & 18cead33648c3534\\
+\href{https://i0.wp.com/levf.org/wp-content/uploads/2026/04/import-1775136843307-zb08wq.webp?resize=1525\%2C996\&ssl=1}{short-F.jpg} & 99027 & 5f053ef66b837917\\
+\href{https://i0.wp.com/levf.org/wp-content/uploads/2026/04/import-1775136845148-adl6mg.webp?resize=1526\%2C997\&ssl=1}{short-M.jpg} & 94163 & 7910a22b1e6f422d\\
+\bottomrule\end{tabular}\end{center}
+\clearpage\subsection{Female primary readings before denominator selection}\label{sec:readF}
+Each row gives the fragment, pixel center, inclusive age window and survival numerators over $1566$. The last column gives the required retained count for the indicated $m$.
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ID & $x$ & $y$ & First & Last & $l_y$ & $u_y$ & $R$, $m=38$\\
+\midrule
+FK01 & 158 & 139.5 & 598 & 601 & 1478 & 1490 & 2\\
+FK02 & 194 & 160.5 & 615 & 618 & 1436 & 1448 & 3\\
+FK04 & 264 & 221.5 & 649 & 652 & 1314 & 1326 & 6\\
+FK05 & 318 & 242.5 & 675 & 678 & 1272 & 1284 & 7\\
+FK07 & 391 & 345.5 & 711 & 713 & 1066 & 1078 & 12\\
+FK08 & 434 & 366.5 & 731 & 734 & 1024 & 1036 & 13\\
+FK09 & 468 & 386.5 & 748 & 751 & 984 & 996 & 14\\
+FK10 & 505 & 407.5 & 766 & 769 & 942 & 954 & 15\\
+FK12 & 588 & 489.5 & 806 & 809 & 778 & 790 & 19\\
+FK13 & 640 & 572.5 & 831 & 834 & 612 & 624 & 23\\
+FK14 & 698 & 675.5 & 859 & 862 & 406 & 418 & 28\\
+FK15 & 763 & 716.5 & 890 & 893 & 324 & 336 & 30\\
+FK16 & 828 & 799.5 & 921 & 924 & 158 & 170 & 34\\
+FK17 & 921 & 819.5 & 966 & 969 & 118 & 130 & 35\\
+\midrule
+FR02 & 356 & 140.0 & 694 & 697 & 1477 & 1489 & 2\\
+FR03 & 396 & 160.0 & 713 & 716 & 1437 & 1449 & 3\\
+FR05 & 475 & 201.0 & 751 & 754 & 1355 & 1367 & 5\\
+FR06 & 495 & 201.0 & 761 & 764 & 1355 & 1367 & 5\\
+FR07 & 669 & 387.0 & 845 & 848 & 983 & 995 & 14\\
+FR10 & 884 & 572.0 & 949 & 951 & 613 & 625 & 23\\
+FR11 & 904 & 572.0 & 958 & 961 & 613 & 625 & 23\\
+FR14 & 1061 & 675.0 & 1034 & 1037 & 407 & 419 & 28\\
+FR15 & 1081 & 675.0 & 1044 & 1047 & 407 & 419 & 28\\
+FR18 & 1159 & 717.0 & 1081 & 1084 & 323 & 335 & 30\\
+FR21 & 1356 & 840.0 & 1176 & 1179 & 77 & 89 & 36\\
+\bottomrule\end{tabular}\end{center}
+\topic{Two grid intersections}
+FK and FR denote F1 and F2. For a candidate $m$ there must be an integer $j$ with $l_y m\le1566j\le u_y m$. On $38\le m\le50$, FK01 allows $\{38,39,40,41\}$ and FK05 allows $\{38,43,44,48,49\}$. FR02 permits $\{38,39,40\}$ and FR07 permits $\{38,41,43,46,49\}$. Each intersection forces 38. The date masks in Section~\ref{sec:witness} give sufficiency for the A hits. The grid alone could not do so.
+\clearpage\subsection{Male primary readings before denominator selection}\label{sec:readM}
+Each row gives the fragment, pixel center, inclusive age window and survival numerators over $1624$. The last column gives the required retained count for the indicated $m$.
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ID & $x$ & $y$ & First & Last & $l_y$ & $u_y$ & $R$\\
+\midrule
+\multicolumn{8}{l}{\emph{Control, $m=38$}}\\
+MK01 & 212 & 141.5 & 629 & 632 & 1490 & 1502 & 3\\
+MK02 & 296 & 163.5 & 674 & 677 & 1446 & 1458 & 4\\
+MK04 & 449 & 269.5 & 756 & 759 & 1234 & 1246 & 9\\
+MK05 & 502 & 312.5 & 785 & 788 & 1148 & 1160 & 11\\
+MK06 & 554 & 355.5 & 813 & 816 & 1062 & 1074 & 13\\
+MK07 & 629 & 419.5 & 853 & 856 & 934 & 946 & 16\\
+MK08 & 667 & 440.5 & 873 & 876 & 892 & 904 & 17\\
+MK10 & 723 & 483.5 & 903 & 906 & 806 & 818 & 19\\
+MK11 & 772 & 547.5 & 930 & 933 & 678 & 690 & 22\\
+MK12 & 800 & 568.5 & 945 & 948 & 636 & 648 & 23\\
+MK13 & 838 & 590.5 & 965 & 968 & 592 & 604 & 24\\
+MK15 & 901 & 696.5 & 999 & 1002 & 380 & 392 & 29\\
+MK17 & 959 & 803.5 & 1030 & 1033 & 166 & 178 & 34\\
+MK18 & 1066 & 846.5 & 1087 & 1090 & 80 & 92 & 36\\
+MK19 & 1187 & 846.5 & 1152 & 1155 & 80 & 92 & 36\\
+\midrule
+\multicolumn{8}{l}{\emph{Rapamycin group, $m=40$ for the enlarged roster}}\\
+MR02 & 199 & 118.0 & 622 & 625 & 1537 & 1549 & 2\\
+MR03 & 219 & 118.0 & 633 & 636 & 1537 & 1549 & 2\\
+MR04 & 239 & 118.0 & 644 & 647 & 1537 & 1549 & 2\\
+MR06 & 279 & 118.0 & 665 & 668 & 1537 & 1549 & 2\\
+MR07 & 318 & 139.0 & 686 & 689 & 1495 & 1507 & 3\\
+MR09 & 398 & 179.0 & 729 & 732 & 1415 & 1427 & 5\\
+MR12 & 497 & 260.0 & 782 & 785 & 1253 & 1265 & 9\\
+MR13 & 517 & 260.0 & 793 & 796 & 1253 & 1265 & 9\\
+MR15 & 556 & 280.0 & 814 & 817 & 1213 & 1225 & 10\\
+MR20 & 734 & 422.0 & 909 & 912 & 929 & 941 & 17\\
+MR26 & 1010 & 767.0 & 1057 & 1060 & 239 & 251 & 34\\
+MR28 & 1049 & 788.0 & 1078 & 1081 & 197 & 209 & 35\\
+MR29 & 1089 & 808.0 & 1100 & 1103 & 157 & 169 & 36\\
+MR32 & 1169 & 828.0 & 1142 & 1146 & 117 & 129 & 37\\
+MR33 & 1189 & 828.0 & 1153 & 1156 & 117 & 129 & 37\\
+MR34 & 1229 & 848.0 & 1175 & 1178 & 77 & 89 & 38\\
+MR35 & 1249 & 848.0 & 1185 & 1189 & 77 & 89 & 38\\
+MR37 & 1289 & 848.0 & 1207 & 1210 & 77 & 89 & 38\\
+MR38 & 1309 & 848.0 & 1218 & 1221 & 77 & 89 & 38\\
+MR41 & 1368 & 869.0 & 1249 & 1252 & 35 & 47 & 39\\
+MR42 & 1388 & 869.0 & 1260 & 1263 & 35 & 47 & 39\\
+MR43 & 1409 & 869.0 & 1271 & 1274 & 35 & 47 & 39\\
+\bottomrule\end{tabular}\end{center}
+\noindent\small MK and MR denote M1 and M2. See Section~\ref{sec:male} for the MR12 contradiction.\normalsize
+\clearpage\subsection{Additional fragments and sparse reading}\label{sec:sparse}
+The B fragments use the same center and pixel tolerances as A. Their codes use the same arm letters. Apply the transformations in Section~\ref{sec:read} to obtain the exact windows. Each triple is an identifier followed by the two pixel coordinates.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{\qquad}lrr@{}}
+\toprule
+ID & $x$ & $y$ & ID & $x$ & $y$ & ID & $x$ & $y$\\\midrule
+FK03 & 219 & 180.5 & MK03 & 404 & 227.5 & MR18 & 677 & 362.0\\
+FK06 & 356 & 304.5 & MK09 & 696 & 461.5 & MR19 & 691 & 362.0\\
+FK11 & 539 & 428.5 & MK14 & 862 & 633.0 & MR21 & 775 & 483.0\\
+FR01 & 339 & 140.0 & MK16 & 926 & 695.5 & MR22 & 834 & 625.0\\
+FR04 & 436 & 181.0 & MK20 & 1217 & 867.5 & MR23 & 895 & 686.0\\
+FR08 & 685 & 387.0 & MR01 & 183 & 118.0 & MR24 & 908 & 686.0\\
+FR09 & 867 & 572.0 & MR05 & 259 & 118.0 & MR25 & 950 & 727.0\\
+FR12 & 963 & 655.0 & MR08 & 335 & 139.0 & MR27 & 1027 & 767.0\\
+FR13 & 980 & 655.0 & MR10 & 417 & 179.0 & MR30 & 1106 & 808.0\\
+FR16 & 1099 & 675.0 & MR11 & 439 & 199.0 & MR31 & 1128 & 828.0\\
+FR17 & 1140 & 717.0 & MR14 & 533 & 260.0 & MR36 & 1269 & 848.0\\
+FR19 & 1178 & 717.0 & MR16 & 577 & 280.0 & MR39 & 1326 & 848.0\\
+FR20 & 1338 & 840.0 & MR17 & 636 & 321.0 & MR40 & 1349 & 869.0\\
+\bottomrule\end{tabular}\end{center}
+The sparse reading below uses the arm code, age window and numerator pair, over 1,566 for females and 1,624 for males. H means a horizontal hit, A an age band, C a crossing. A and C must bracket the fraction interval, so $Y_u\ge p$ and $Y_v\le q$ for ages $[u,v]$ and fractions $[p,q]$. For A additionally require $\lceil mp\rceil\le\lfloor mq\rfloor$. No such grid test applies to C.
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Arm & Test & First & Last & Numerators\\\midrule
+F1 & H & 1019 & 1022 & 23--47\\
+F1 & C & 796 & 819 & 779--787\\
+F1 & H & 806 & 809 & 771--795\\
+F1 & H & 993 & 996 & 111--135\\
+F1 & A & 998 & 1001 & 23--135\\
+F2 & H & 1044 & 1047 & 403--419\\
+F2 & C & 866 & 917 & 779--787\\
+F2 & H & 995 & 998 & 445--461\\
+F2 & A & 998 & 1001 & 403--461\\
+M1 & H & 1004 & 1007 & 373--397\\
+M1 & C & 892 & 917 & 807--815\\
+M1 & H & 903 & 906 & 799--823\\
+M1 & H & 998 & 1001 & 373--397\\
+M1 & A & 998 & 1001 & 373--397\\
+M2 & H & 1002 & 1006 & 399--415\\
+M2 & C & 925 & 948 & 807--815\\
+M2 & H & 931 & 934 & 803--819\\
+M2 & H & 994 & 998 & 399--415\\
+M2 & A & 998 & 1001 & 399--415\\
+\bottomrule\end{tabular}\end{center}
